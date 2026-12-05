@@ -1,0 +1,11 @@
+red npm.cmd run test:e2e -- --config qa.config.ts --retries=0 --output ../async-mxa0kgds/results-red backup.spec.ts -g 'P1 async race — replace JSON'
+green npm.cmd run test:e2e -- --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-green backup.spec.ts -g 'P1 async race'
+race-final npm.cmd run test:e2e -- --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-race-final backup.spec.ts -g 'P1 async race'
+p1-browser npm.cmd run test:e2e -- --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-p1-browser backup.spec.ts -g 'P1-'
+p1-unit npm.cmd test -- tests/backup.test.ts
+safety-browser npm.cmd run test:e2e -- --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-safety-browser storage-loss.spec.ts persistence.spec.ts facility-entry.spec.ts facility-ux.spec.ts
+safety-unit npm.cmd test -- tests/repository.test.ts tests/facility-entry.test.ts
+vitest-full npm.cmd test
+playwright-full npm.cmd run test:e2e -- --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-playwright-full 
+tsc node node_modules/typescript/bin/tsc --noEmit
+build npm.cmd run build -- --outDir ../async-mxa0kgds/dist
