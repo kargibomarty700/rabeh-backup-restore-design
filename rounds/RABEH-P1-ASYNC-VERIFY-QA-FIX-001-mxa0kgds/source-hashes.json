@@ -1,0 +1,903 @@
+{
+  "qa": {
+    "index.html": {
+      "before": "c163698d866e84b006181f3f805129f260455e69cf4297b5d90af0c48d5f5505",
+      "after": "c163698d866e84b006181f3f805129f260455e69cf4297b5d90af0c48d5f5505"
+    },
+    "package-lock.json": {
+      "before": "e33d195213163af1e7a0f6cf234b4ca3c5c215ee4ca5f001de47bd09ecbdf22d",
+      "after": "e33d195213163af1e7a0f6cf234b4ca3c5c215ee4ca5f001de47bd09ecbdf22d"
+    },
+    "package.json": {
+      "before": "ce89fc3e9f442b76b3aec16411593f34d18a84cf877c40e8cf3e766094a5fd64",
+      "after": "ce89fc3e9f442b76b3aec16411593f34d18a84cf877c40e8cf3e766094a5fd64"
+    },
+    "playwright.config.ts": {
+      "before": "9f9bb2fb1b93f37dd2b0fed7db70c15164bce8bf0280896720ea0f11b443b624",
+      "after": "9f9bb2fb1b93f37dd2b0fed7db70c15164bce8bf0280896720ea0f11b443b624"
+    },
+    "public/favicon.ico": {
+      "before": "0efd70d37df99fe7a75dd5b5a61fd40445a5297b335a29c56c886e7cfded5446",
+      "after": "0efd70d37df99fe7a75dd5b5a61fd40445a5297b335a29c56c886e7cfded5446"
+    },
+    "public/institution-logos/SAF-001.png": {
+      "before": "34b5702e8de79eedcd4d693d316d6c99141d432bae182d747bf74f935e9ae5dd",
+      "after": "34b5702e8de79eedcd4d693d316d6c99141d432bae182d747bf74f935e9ae5dd"
+    },
+    "public/institution-logos/SAF-002.png": {
+      "before": "e05c72fe048fdd4fbdd7122e98791f90ab005eb276194bfea4ef2f6bf5215811",
+      "after": "e05c72fe048fdd4fbdd7122e98791f90ab005eb276194bfea4ef2f6bf5215811"
+    },
+    "public/institution-logos/SAF-003.png": {
+      "before": "c0e9f4d61a489ae24c11bbfc2de380b007013c21b2e2cdf470b4a06c293b1fae",
+      "after": "c0e9f4d61a489ae24c11bbfc2de380b007013c21b2e2cdf470b4a06c293b1fae"
+    },
+    "public/institution-logos/SAF-004.png": {
+      "before": "76b2f63cc5f16004d21a8fe471081bb1caa17f1f587e96056a1a63c3c2f2fe37",
+      "after": "76b2f63cc5f16004d21a8fe471081bb1caa17f1f587e96056a1a63c3c2f2fe37"
+    },
+    "public/institution-logos/SAF-005.png": {
+      "before": "93e8ff8500282397da45c25b879ff4a9d5ca536c80007c838fca66935598848d",
+      "after": "93e8ff8500282397da45c25b879ff4a9d5ca536c80007c838fca66935598848d"
+    },
+    "public/institution-logos/SAF-006.png": {
+      "before": "a0b44972e317cc6bc4860351d575b339185d3206abc77522998e76ec08ee1593",
+      "after": "a0b44972e317cc6bc4860351d575b339185d3206abc77522998e76ec08ee1593"
+    },
+    "public/institution-logos/SAF-008.png": {
+      "before": "a19443ac98c3b65a74478ecce03cb620e49a550e2d31d14e0f677ce92902186d",
+      "after": "a19443ac98c3b65a74478ecce03cb620e49a550e2d31d14e0f677ce92902186d"
+    },
+    "public/institution-logos/SAF-009.png": {
+      "before": "38e009ea9acbc7f7d94c4aea0f632ac539f7899ce95a8760738f17341e8d352a",
+      "after": "38e009ea9acbc7f7d94c4aea0f632ac539f7899ce95a8760738f17341e8d352a"
+    },
+    "public/institution-logos/SAF-010.png": {
+      "before": "347a5edd06197e8252e2977b6b4dc19470e0af6f2016164328da1b83022d5dde",
+      "after": "347a5edd06197e8252e2977b6b4dc19470e0af6f2016164328da1b83022d5dde"
+    },
+    "public/institution-logos/SAF-012.png": {
+      "before": "cd142e8bfe17c6fbcb57f9e7c731cef5176b77abb793029130ec39360f79b646",
+      "after": "cd142e8bfe17c6fbcb57f9e7c731cef5176b77abb793029130ec39360f79b646"
+    },
+    "public/institution-logos/SAF-014.png": {
+      "before": "e5128d49603b015329910a29939494ac55085c3cd84adf50acffd1be67a5b68f",
+      "after": "e5128d49603b015329910a29939494ac55085c3cd84adf50acffd1be67a5b68f"
+    },
+    "public/institution-logos/SAF-017.png": {
+      "before": "aa4318725b5b12e201320952da389b3725d1cad36b8ab2097d20200d93e5ce35",
+      "after": "aa4318725b5b12e201320952da389b3725d1cad36b8ab2097d20200d93e5ce35"
+    },
+    "public/institution-logos/SAF-018.png": {
+      "before": "6b5530dc9c8a9ef2017abc04a68037fa9689f95eee4622a4d9225a59bebd347a",
+      "after": "6b5530dc9c8a9ef2017abc04a68037fa9689f95eee4622a4d9225a59bebd347a"
+    },
+    "public/institution-logos/SAF-022.png": {
+      "before": "a2be03d53813bbc1d3ab69f525c436208086805d303203c91919da4b5121b885",
+      "after": "a2be03d53813bbc1d3ab69f525c436208086805d303203c91919da4b5121b885"
+    },
+    "public/institution-logos/SAF-027.png": {
+      "before": "a572e77799370d8e55f61b69d8ac2c88dc0614b3b845005fc5dad3b9ed5b46c6",
+      "after": "a572e77799370d8e55f61b69d8ac2c88dc0614b3b845005fc5dad3b9ed5b46c6"
+    },
+    "public/institution-logos/SAF-028.png": {
+      "before": "1870570bd2c448b6fa5c0cb572f78d82ad72ef6b5422e5fd884404a9f5481ef2",
+      "after": "1870570bd2c448b6fa5c0cb572f78d82ad72ef6b5422e5fd884404a9f5481ef2"
+    },
+    "public/institution-logos/SAF-034.png": {
+      "before": "c62adedc0eb689fd6f541b930d78244acade5b8831a6725cf8b8862ba1aff997",
+      "after": "c62adedc0eb689fd6f541b930d78244acade5b8831a6725cf8b8862ba1aff997"
+    },
+    "public/institution-logos/SAF-040.png": {
+      "before": "bdb7633841c0c651fd1a01120388be0ce3a52856a84b8519b2cfa7369558b54c",
+      "after": "bdb7633841c0c651fd1a01120388be0ce3a52856a84b8519b2cfa7369558b54c"
+    },
+    "public/institution-logos/SAF-042.png": {
+      "before": "522975651272bf85c697c16614dddb8457ffdf5aa73320cde03e41538c785d38",
+      "after": "522975651272bf85c697c16614dddb8457ffdf5aa73320cde03e41538c785d38"
+    },
+    "public/institution-logos/SAF-045.png": {
+      "before": "ee1c823dd55ffa955e3f1f4a7136ea783637d18703d2221449779ce406b47a19",
+      "after": "ee1c823dd55ffa955e3f1f4a7136ea783637d18703d2221449779ce406b47a19"
+    },
+    "public/institution-logos/SAF-046.png": {
+      "before": "99bbe193f708df7d02c5799124b3e089b37fd0d1ad40fe5288ebd0f319dc1eef",
+      "after": "99bbe193f708df7d02c5799124b3e089b37fd0d1ad40fe5288ebd0f319dc1eef"
+    },
+    "public/institution-logos/SAF-050.png": {
+      "before": "f0b9b1af7e7a74a5030062c17baad5aafa4a60adc1ff7f2c7b3d2cda03134b95",
+      "after": "f0b9b1af7e7a74a5030062c17baad5aafa4a60adc1ff7f2c7b3d2cda03134b95"
+    },
+    "public/institution-logos/SAF-051.png": {
+      "before": "12edcf9445363102fba7c4850668af303fdc68636e542604ca70848e5f653474",
+      "after": "12edcf9445363102fba7c4850668af303fdc68636e542604ca70848e5f653474"
+    },
+    "public/institution-logos/SAF-060.png": {
+      "before": "f0b9f1e8b51586f8c2fc78b0dad5ceaf5cf1579340e26715e4854a29ece7bf6a",
+      "after": "f0b9f1e8b51586f8c2fc78b0dad5ceaf5cf1579340e26715e4854a29ece7bf6a"
+    },
+    "public/institution-logos/SAF-062.png": {
+      "before": "401afc4ecff20b55475cbc675dd88af58e1b34efa059bf7d2e304be3c3c74aab",
+      "after": "401afc4ecff20b55475cbc675dd88af58e1b34efa059bf7d2e304be3c3c74aab"
+    },
+    "public/institution-logos/SAF-063.png": {
+      "before": "b5ff139a7f9fb1b6c2488dbeb89117a7a2f6b02499f2cdb42798811b8a809095",
+      "after": "b5ff139a7f9fb1b6c2488dbeb89117a7a2f6b02499f2cdb42798811b8a809095"
+    },
+    "public/institution-logos/SAF-068.png": {
+      "before": "d18eaf738ec776467dced7dcfbb1e11a45c8c1135ca3f43643f934e4d7de997f",
+      "after": "d18eaf738ec776467dced7dcfbb1e11a45c8c1135ca3f43643f934e4d7de997f"
+    },
+    "public/institution-logos/SAF-070.png": {
+      "before": "ed99b746899c751d5bc88edd42c169840fdce9c819e4b231087e3c09d0872164",
+      "after": "ed99b746899c751d5bc88edd42c169840fdce9c819e4b231087e3c09d0872164"
+    },
+    "public/institution-logos/SAF-072.png": {
+      "before": "ce2df1e6a135f7cbe412b6ef87d3171a3ab24992b2a12150764c08b1490a93b8",
+      "after": "ce2df1e6a135f7cbe412b6ef87d3171a3ab24992b2a12150764c08b1490a93b8"
+    },
+    "public/institution-logos/SAF-074.png": {
+      "before": "99fe220edcea279026a55ee60f1c6ccaf41bac578e44379b602e25366004f3ec",
+      "after": "99fe220edcea279026a55ee60f1c6ccaf41bac578e44379b602e25366004f3ec"
+    },
+    "public/institution-logos/SAF-075.png": {
+      "before": "5ba69f79196732e1308f9d07c5d734b3e421ede67f0c91ce42f6bea2d71f323d",
+      "after": "5ba69f79196732e1308f9d07c5d734b3e421ede67f0c91ce42f6bea2d71f323d"
+    },
+    "public/institution-logos/SAF-076.png": {
+      "before": "a7b007e7e20ae9c37eadd013a3cca5b67d5a9377ebffaeebd8170cf7a890e8b6",
+      "after": "a7b007e7e20ae9c37eadd013a3cca5b67d5a9377ebffaeebd8170cf7a890e8b6"
+    },
+    "public/institution-logos/SAF-077.png": {
+      "before": "b0f610c45bb9d23bbb0bbe60230394e971662ffa628b77df8e56ca1de7b39dd3",
+      "after": "b0f610c45bb9d23bbb0bbe60230394e971662ffa628b77df8e56ca1de7b39dd3"
+    },
+    "public/institution-logos/SAF-078.png": {
+      "before": "7c9d098fb277b4950532b4a37b716e4ae696e8ff295fc29cf1c4d621e2a3d0ef",
+      "after": "7c9d098fb277b4950532b4a37b716e4ae696e8ff295fc29cf1c4d621e2a3d0ef"
+    },
+    "public/institution-logos/SAF-079.png": {
+      "before": "5fe2a8eb8921ed5e3773f63f3a38833c8ad707cfc9b5a1122790f7c637c8d0be",
+      "after": "5fe2a8eb8921ed5e3773f63f3a38833c8ad707cfc9b5a1122790f7c637c8d0be"
+    },
+    "public/institution-logos/SAF-080.png": {
+      "before": "cb013903e67fad48e1d9c36440aa165c1701d18d2c22c084084045f2597d3bff",
+      "after": "cb013903e67fad48e1d9c36440aa165c1701d18d2c22c084084045f2597d3bff"
+    },
+    "public/institution-logos/SAF-083.png": {
+      "before": "93415fe9d84a29187b17cb79499d28c9686807960b8cd60960acf6f589c06fd0",
+      "after": "93415fe9d84a29187b17cb79499d28c9686807960b8cd60960acf6f589c06fd0"
+    },
+    "public/institution-logos/SAF-084.png": {
+      "before": "22f782c4b69c47aab7d25ecaa42b31584c8ab33c3d1eeb2edea7557ccb5d516c",
+      "after": "22f782c4b69c47aab7d25ecaa42b31584c8ab33c3d1eeb2edea7557ccb5d516c"
+    },
+    "public/institution-logos/SAF-086.png": {
+      "before": "2e0f6e593550ae44dea6e6ef05df8a1c504f3f4abc9fddedf9f53f41910bf522",
+      "after": "2e0f6e593550ae44dea6e6ef05df8a1c504f3f4abc9fddedf9f53f41910bf522"
+    },
+    "public/institution-logos/SAF-089.png": {
+      "before": "d790bc2e6f4493bf7ae1c9c7b318919a0809074c89f8fed9af28b7b24f5894eb",
+      "after": "d790bc2e6f4493bf7ae1c9c7b318919a0809074c89f8fed9af28b7b24f5894eb"
+    },
+    "public/institution-logos/SAF-090.png": {
+      "before": "c3131bd46beb4e73bff78ff07de18f4d167d9a6108c9b99dad089297ac147b17",
+      "after": "c3131bd46beb4e73bff78ff07de18f4d167d9a6108c9b99dad089297ac147b17"
+    },
+    "public/institution-logos/SAF-092.png": {
+      "before": "625db49dea158e4015d72b521bc92183434bc3d8e6652023d95eac0449716ae6",
+      "after": "625db49dea158e4015d72b521bc92183434bc3d8e6652023d95eac0449716ae6"
+    },
+    "public/institution-logos/SAF-094.png": {
+      "before": "9b936a4ddf1cbd442048cf73e4f42a30056fe010c85a40f36a1b78aaa5fb349b",
+      "after": "9b936a4ddf1cbd442048cf73e4f42a30056fe010c85a40f36a1b78aaa5fb349b"
+    },
+    "public/institution-logos/SAF-095.png": {
+      "before": "e928bd36789a8c7ec741e0f498da4ccb4226e73b1323cc66f825ac3531070bcd",
+      "after": "e928bd36789a8c7ec741e0f498da4ccb4226e73b1323cc66f825ac3531070bcd"
+    },
+    "public/institution-logos/SAF-098.png": {
+      "before": "c23acb9473bb18cf5770cfd4e9cefaf8e68828ea44770a120a19532a4de97509",
+      "after": "c23acb9473bb18cf5770cfd4e9cefaf8e68828ea44770a120a19532a4de97509"
+    },
+    "public/institution-logos/SAF-100.png": {
+      "before": "8cc63b3002a250e0243ebd9c0fceab9b3b83517b094d852b9fcd82b9c8556fe0",
+      "after": "8cc63b3002a250e0243ebd9c0fceab9b3b83517b094d852b9fcd82b9c8556fe0"
+    },
+    "public/institution-logos/SAF-102.png": {
+      "before": "f6055a49dad39d089e6362b8ad92d94a2ccc414e2362723531d47fefe17d295d",
+      "after": "f6055a49dad39d089e6362b8ad92d94a2ccc414e2362723531d47fefe17d295d"
+    },
+    "public/institution-logos/SAF-104.png": {
+      "before": "86c4fbe055182874e7591f6b5f9b56fd5a32f1de9626eeef93cff9a23c048d9c",
+      "after": "86c4fbe055182874e7591f6b5f9b56fd5a32f1de9626eeef93cff9a23c048d9c"
+    },
+    "public/institution-logos/SAF-107.png": {
+      "before": "bc5034b14d22b53cbb26663e2b71a3f2b84563a44b54950c45830abd209c0a8f",
+      "after": "bc5034b14d22b53cbb26663e2b71a3f2b84563a44b54950c45830abd209c0a8f"
+    },
+    "public/institution-logos/SAF-110.png": {
+      "before": "c50c864c1c8f1c3d01cc8cd74ced44aed04c79afb3d1a68d8623588b92390dcd",
+      "after": "c50c864c1c8f1c3d01cc8cd74ced44aed04c79afb3d1a68d8623588b92390dcd"
+    },
+    "public/institution-logos/SAF-117.png": {
+      "before": "c01ead1bd635be22c9d3d8fb0735c32d0af524d6db39d68ded0554ddd189fde5",
+      "after": "c01ead1bd635be22c9d3d8fb0735c32d0af524d6db39d68ded0554ddd189fde5"
+    },
+    "public/institution-logos/SAF-120.png": {
+      "before": "47667e37aae3889defecd0bc20015c0219b4d068242e780770e3f303a1a9ff98",
+      "after": "47667e37aae3889defecd0bc20015c0219b4d068242e780770e3f303a1a9ff98"
+    },
+    "public/institution-logos/SAF-131.png": {
+      "before": "1f11f9d7c80106f8ca7ba4ad0e9c2952fc171d9a7be9fe83bcf01bd7b83a35fe",
+      "after": "1f11f9d7c80106f8ca7ba4ad0e9c2952fc171d9a7be9fe83bcf01bd7b83a35fe"
+    },
+    "public/institution-logos/SAF-132.png": {
+      "before": "4a23c29562438aab90f456a1c85d962ef4f96714f49b6b0e65defcb5b2a7fa5f",
+      "after": "4a23c29562438aab90f456a1c85d962ef4f96714f49b6b0e65defcb5b2a7fa5f"
+    },
+    "public/institution-logos/SAF-133.png": {
+      "before": "a83a0373940eb224ffbbfdd0310f96761c79257224b7bcdc7eb1902df66b68d6",
+      "after": "a83a0373940eb224ffbbfdd0310f96761c79257224b7bcdc7eb1902df66b68d6"
+    },
+    "public/institution-logos/SAF-134.png": {
+      "before": "49d64e953c5df52b75424ef0dab27c967b6472c95f878f8c5737c7289eaf2302",
+      "after": "49d64e953c5df52b75424ef0dab27c967b6472c95f878f8c5737c7289eaf2302"
+    },
+    "public/institution-logos/SAF-135.png": {
+      "before": "d9d25b71a025cd2094632c1d2aec2e4a4c62c098babfc8cac73c068e5fc16133",
+      "after": "d9d25b71a025cd2094632c1d2aec2e4a4c62c098babfc8cac73c068e5fc16133"
+    },
+    "public/institution-logos/SAF-136.png": {
+      "before": "ff476a9e5b701f2c74d3fcf2039dbb320317d932a4b5c1867a7f35c31fa8f58e",
+      "after": "ff476a9e5b701f2c74d3fcf2039dbb320317d932a4b5c1867a7f35c31fa8f58e"
+    },
+    "public/institution-logos/SAF-137.png": {
+      "before": "ad9b14bd705b35a52561fe105ba8b05fdd73bf3956535828f136029abc022211",
+      "after": "ad9b14bd705b35a52561fe105ba8b05fdd73bf3956535828f136029abc022211"
+    },
+    "public/institution-logos/SAF-138.png": {
+      "before": "983a0b012a4c2b2c3b414a053f7e6c3d0c4b1a4c7398183d25caf32a8bdf869e",
+      "after": "983a0b012a4c2b2c3b414a053f7e6c3d0c4b1a4c7398183d25caf32a8bdf869e"
+    },
+    "public/institution-logos/SAF-139.png": {
+      "before": "cd6a08088af983b29a6c2db2be147600e816bf22546a4e64c3c9b96d78fa062c",
+      "after": "cd6a08088af983b29a6c2db2be147600e816bf22546a4e64c3c9b96d78fa062c"
+    },
+    "public/institution-logos/SAF-140.png": {
+      "before": "7c729b5d74e0e6c36e22a2977ca291bf84b622a3b2399299e2475235e8636747",
+      "after": "7c729b5d74e0e6c36e22a2977ca291bf84b622a3b2399299e2475235e8636747"
+    },
+    "public/institution-logos/SAF-141.png": {
+      "before": "a02842228531571dd8a34e711619736b27d10ca07ddb959d5d9ff6f87fc6e5b2",
+      "after": "a02842228531571dd8a34e711619736b27d10ca07ddb959d5d9ff6f87fc6e5b2"
+    },
+    "public/institution-logos/SAF-142.png": {
+      "before": "6a62fa8439e71a73d1a2d9f57b54d895aa3ff3b3499f18b897e5a973e22fccfe",
+      "after": "6a62fa8439e71a73d1a2d9f57b54d895aa3ff3b3499f18b897e5a973e22fccfe"
+    },
+    "public/institution-logos/SAF-143.png": {
+      "before": "67a499430ca6a7192a80b53c6db903afb5c2433bc05cd6e8417c5d52ca2d461d",
+      "after": "67a499430ca6a7192a80b53c6db903afb5c2433bc05cd6e8417c5d52ca2d461d"
+    },
+    "public/institution-logos/SAF-147.png": {
+      "before": "485b0705c15d3b8706d3cd47870fd5e2619dc1c71a3c7f466e990b9dd98d230d",
+      "after": "485b0705c15d3b8706d3cd47870fd5e2619dc1c71a3c7f466e990b9dd98d230d"
+    },
+    "public/institution-logos/SAF-152.png": {
+      "before": "e94ca56154359c8408717e05153b54c9c20ac57702ded6d5e0581603f5181ef0",
+      "after": "e94ca56154359c8408717e05153b54c9c20ac57702ded6d5e0581603f5181ef0"
+    },
+    "public/institution-logos/SAF-153.png": {
+      "before": "7641a0c8a28656efdf89d782d5fd4729c0616de9a33a5bf6d3d57db04863d320",
+      "after": "7641a0c8a28656efdf89d782d5fd4729c0616de9a33a5bf6d3d57db04863d320"
+    },
+    "qa.config.ts": {
+      "before": "0bfc40462be77ec432df1c251e3152f92ce2b8322f9e2c4db0fe5dc48552411f",
+      "after": "0bfc40462be77ec432df1c251e3152f92ce2b8322f9e2c4db0fe5dc48552411f"
+    },
+    "src/app/App.tsx": {
+      "before": "fdc45372258e1d61ec51e66e999c4cfcd864604c25897c5f2a6f1dffd3d3b9ea",
+      "after": "fdc45372258e1d61ec51e66e999c4cfcd864604c25897c5f2a6f1dffd3d3b9ea"
+    },
+    "src/app/DataProvider.tsx": {
+      "before": "76a7c6a1e0cdef5d22dfa333c8537d3a933a010dc282ea0aa0606676d486f8dd",
+      "after": "76a7c6a1e0cdef5d22dfa333c8537d3a933a010dc282ea0aa0606676d486f8dd"
+    },
+    "src/app/modules.ts": {
+      "before": "7b3be4326cfdee9f98675f5ba26b14418ab0ae3e1d4aceb165ec6e7f49c6601f",
+      "after": "7b3be4326cfdee9f98675f5ba26b14418ab0ae3e1d4aceb165ec6e7f49c6601f"
+    },
+    "src/components/BankIdentity.tsx": {
+      "before": "2de2469e1a20f4b4800fdc20b43cba64d609e0b8d880af9d9824f8cd691d3074",
+      "after": "2de2469e1a20f4b4800fdc20b43cba64d609e0b8d880af9d9824f8cd691d3074"
+    },
+    "src/components/Charts.tsx": {
+      "before": "adbc82a0d060578278f14d0f306dc728e93b2a6ecc2615ef214b6cf752dba26d",
+      "after": "adbc82a0d060578278f14d0f306dc728e93b2a6ecc2615ef214b6cf752dba26d"
+    },
+    "src/components/RecordEvidence.tsx": {
+      "before": "9b40618b8dc0aa907662dc571886aea2124326eb24a5f3fcd952486ec3a18679",
+      "after": "9b40618b8dc0aa907662dc571886aea2124326eb24a5f3fcd952486ec3a18679"
+    },
+    "src/components/shared.tsx": {
+      "before": "4126f8c3b0ffc33627955dda008e42e4681e89920e75cde5fb2376e207301e91",
+      "after": "4126f8c3b0ffc33627955dda008e42e4681e89920e75cde5fb2376e207301e91"
+    },
+    "src/components/ui/button.tsx": {
+      "before": "0b7ab8b7d8231413d23177e3cf73f82817ad9791ec915d7177a0d3c8b780d87a",
+      "after": "0b7ab8b7d8231413d23177e3cf73f82817ad9791ec915d7177a0d3c8b780d87a"
+    },
+    "src/components/ui/dialog.tsx": {
+      "before": "3b41f62cc7e548b68c0cd4ce909ec1dfbfc08362729c8f076a175bf418c1b5c2",
+      "after": "3b41f62cc7e548b68c0cd4ce909ec1dfbfc08362729c8f076a175bf418c1b5c2"
+    },
+    "src/components/ui/tabs.tsx": {
+      "before": "a6792ad0025779bf38738defbd7ad1de63f3f821f2c3f1e1c45d60c1b21e803c",
+      "after": "a6792ad0025779bf38738defbd7ad1de63f3f821f2c3f1e1c45d60c1b21e803c"
+    },
+    "src/data/saudiInstitutions.json": {
+      "before": "f06ab8e72468db8b4352e12fa82d794fd4890d910297acd1ea8eabe0f8e2e895",
+      "after": "f06ab8e72468db8b4352e12fa82d794fd4890d910297acd1ea8eabe0f8e2e895"
+    },
+    "src/domain/bankIdentity.ts": {
+      "before": "26aa01e72e536353130a31982debdc0a12c5f3292c30dac8f59d79419d30af24",
+      "after": "26aa01e72e536353130a31982debdc0a12c5f3292c30dac8f59d79419d30af24"
+    },
+    "src/domain/facilityDrafts.ts": {
+      "before": "33bc10b40b04cf1b325b59a4016be073e5b2bcac150f82aa72e97d565c987478",
+      "after": "33bc10b40b04cf1b325b59a4016be073e5b2bcac150f82aa72e97d565c987478"
+    },
+    "src/domain/finance.ts": {
+      "before": "5e5f4131200709e14084e994e90897702d79da12b922554ca5c42291db09864f",
+      "after": "5e5f4131200709e14084e994e90897702d79da12b922554ca5c42291db09864f"
+    },
+    "src/domain/insights.ts": {
+      "before": "d58b20def52c0ca3904fa51ab59b839c541679c9e72d6262524c0021cec94c87",
+      "after": "d58b20def52c0ca3904fa51ab59b839c541679c9e72d6262524c0021cec94c87"
+    },
+    "src/domain/types.ts": {
+      "before": "8a6133cacbe069c388b7ce84bb242010a81db44160adb1c512288156ff535ee4",
+      "after": "8a6133cacbe069c388b7ce84bb242010a81db44160adb1c512288156ff535ee4"
+    },
+    "src/features/InstitutionDirectory.tsx": {
+      "before": "d43c27675d233eaa2e965cf44422b45f52d6f4439e1159560a9f7d1e7866b4a5",
+      "after": "d43c27675d233eaa2e965cf44422b45f52d6f4439e1159560a9f7d1e7866b4a5"
+    },
+    "src/features/backup/BackupPanel.tsx": {
+      "before": "552bf1ad4f723a261beb1a2358d9191a844ccb5e998b132364137ff95b9525e6",
+      "after": "8da93f66b97b116092bcd9449bc72fd50cc93ae82129b3530397330a406c489f"
+    },
+    "src/features/dashboard/Dashboard.tsx": {
+      "before": "8de9d04796097ea80fa8394d48616d87809414059c8a3a7a6248c23ac14f15b3",
+      "after": "8de9d04796097ea80fa8394d48616d87809414059c8a3a7a6248c23ac14f15b3"
+    },
+    "src/features/dashboard/FacilityEvidence.tsx": {
+      "before": "7a70e279c955dc5ef765056fb359de8934f223f958c7060f6337bcfa1deb3191",
+      "after": "7a70e279c955dc5ef765056fb359de8934f223f958c7060f6337bcfa1deb3191"
+    },
+    "src/features/dashboard/PortfolioAnalysis.tsx": {
+      "before": "b105b95198a0b5487f78a58726776c9a6a629f2eee04c423608d1141b64711c7",
+      "after": "b105b95198a0b5487f78a58726776c9a6a629f2eee04c423608d1141b64711c7"
+    },
+    "src/features/facilities/FacilitiesPage.tsx": {
+      "before": "e1f53193de9aabb32a1b06478653a7ab178de23d7e209ff847642df974522ee8",
+      "after": "e1f53193de9aabb32a1b06478653a7ab178de23d7e209ff847642df974522ee8"
+    },
+    "src/features/facilities/FacilityHistory.tsx": {
+      "before": "7da8fbeef5ca0f4d1d81b0c966b700786f2dfcba3a2c48bb8297f542f16757cd",
+      "after": "7da8fbeef5ca0f4d1d81b0c966b700786f2dfcba3a2c48bb8297f542f16757cd"
+    },
+    "src/features/facilities/facilities.css": {
+      "before": "bcbebdf555c5eff3e182f426526f87e1d33737aab15208f122ab8d1836c8255a",
+      "after": "bcbebdf555c5eff3e182f426526f87e1d33737aab15208f122ab8d1836c8255a"
+    },
+    "src/features/guarantees/ExtensionForm.tsx": {
+      "before": "74ad6e5273518b3349a51b2b9b974e655584a25772189cc0478827d42a6cfb21",
+      "after": "74ad6e5273518b3349a51b2b9b974e655584a25772189cc0478827d42a6cfb21"
+    },
+    "src/features/loans/DraftRevisionDetails.tsx": {
+      "before": "54196afcba04105d03c75dfe298f613e0914b76f2325fdacd2725c4c1f9b368d",
+      "after": "54196afcba04105d03c75dfe298f613e0914b76f2325fdacd2725c4c1f9b368d"
+    },
+    "src/features/loans/InstallmentsPage.tsx": {
+      "before": "1c1eb73a8d85f19c5491a155037dfe2b0232ece5bc71406a3506293083309ac1",
+      "after": "1c1eb73a8d85f19c5491a155037dfe2b0232ece5bc71406a3506293083309ac1"
+    },
+    "src/features/loans/LoanInsights.tsx": {
+      "before": "50192ff6abd9604bdc7ce3609dc7a30bce766e7b9ab03ccf307ba801e9f31bd5",
+      "after": "50192ff6abd9604bdc7ce3609dc7a30bce766e7b9ab03ccf307ba801e9f31bd5"
+    },
+    "src/features/loans/RecordDetails.tsx": {
+      "before": "8d1451469c633eca0711b9e3de11344992ef959a71bdc48721f8ad4d79b6284f",
+      "after": "8d1451469c633eca0711b9e3de11344992ef959a71bdc48721f8ad4d79b6284f"
+    },
+    "src/features/loans/RecordForm.tsx": {
+      "before": "0999bf5f45799741a89e60cc5d7143eaae49e1386adf3f2f7e4c6f4513c2c5e5",
+      "after": "0999bf5f45799741a89e60cc5d7143eaae49e1386adf3f2f7e4c6f4513c2c5e5"
+    },
+    "src/features/loans/RecordsPage.tsx": {
+      "before": "57ae7747f05ba405d15b7a401e5f14805618fe433204f9358baa63a7ef4026aa",
+      "after": "57ae7747f05ba405d15b7a401e5f14805618fe433204f9358baa63a7ef4026aa"
+    },
+    "src/features/loans/WorkflowDialog.tsx": {
+      "before": "84a82024308bd22356a0ee7888ee363a512bd7051ac88d287e56fb6cd87c0e8d",
+      "after": "84a82024308bd22356a0ee7888ee363a512bd7051ac88d287e56fb6cd87c0e8d"
+    },
+    "src/lib/utils.ts": {
+      "before": "7aee500c55c5b7d030d16a7154e44a7c37368b49e850d2cbb65ff5cd5be483c4",
+      "after": "7aee500c55c5b7d030d16a7154e44a7c37368b49e850d2cbb65ff5cd5be483c4"
+    },
+    "src/main.tsx": {
+      "before": "9a2fbf86a6f1ba868c8577d1804b6cb5af4929e9e27cf36fcfd398815b2dfd37",
+      "after": "9a2fbf86a6f1ba868c8577d1804b6cb5af4929e9e27cf36fcfd398815b2dfd37"
+    },
+    "src/services/backup.ts": {
+      "before": "7bf7b2c1717ac184634f0fe7eac9cee0788df619b5149822313a40738d2b168a",
+      "after": "7bf7b2c1717ac184634f0fe7eac9cee0788df619b5149822313a40738d2b168a"
+    },
+    "src/services/export.ts": {
+      "before": "c995ca5c008fb14f3bc67f0507bfc4272d7f4095cfa9207351b3eaa1b7992a71",
+      "after": "c995ca5c008fb14f3bc67f0507bfc4272d7f4095cfa9207351b3eaa1b7992a71"
+    },
+    "src/services/repository.ts": {
+      "before": "41f0bec4c20ba2bdadaeae3936183b152ba82217b0c360df9fa2aa98cb685f99",
+      "after": "41f0bec4c20ba2bdadaeae3936183b152ba82217b0c360df9fa2aa98cb685f99"
+    },
+    "src/services/seed.ts": {
+      "before": "4a298e6eaef010a66941e6687e4431c616ccd21e317bb11ad7c856fce690ba55",
+      "after": "4a298e6eaef010a66941e6687e4431c616ccd21e317bb11ad7c856fce690ba55"
+    },
+    "src/services/workflows.ts": {
+      "before": "30bab0eddb28195d22122d58a6769e7a793f68a79a65a15eb6185e2076aa6cf8",
+      "after": "30bab0eddb28195d22122d58a6769e7a793f68a79a65a15eb6185e2076aa6cf8"
+    },
+    "src/styles/index.css": {
+      "before": "93ec493f57226ccca13dde984b81d1698b1889d9628d192868d93ff2c5967d97",
+      "after": "93ec493f57226ccca13dde984b81d1698b1889d9628d192868d93ff2c5967d97"
+    },
+    "src/styles/refinement.css": {
+      "before": "b9c1be4b4aa53e9518ad564855bbe816c49970663edcba12e7404b9999164004",
+      "after": "b9c1be4b4aa53e9518ad564855bbe816c49970663edcba12e7404b9999164004"
+    },
+    "tests/backup.test.ts": {
+      "before": "d851d76b74de78e184d885566b4264a8633e6d097f362d58673b91501bd98326",
+      "after": "d851d76b74de78e184d885566b4264a8633e6d097f362d58673b91501bd98326"
+    },
+    "tests/browser/app.spec.ts": {
+      "before": "f6fc061f41078aa66e2c9c6e98c375c1fbb82a53f6701ec178144b2940fc377b",
+      "after": "f6fc061f41078aa66e2c9c6e98c375c1fbb82a53f6701ec178144b2940fc377b"
+    },
+    "tests/browser/backup.spec.ts": {
+      "before": "f82d9a7f7e4642d91ada6e23d64ff750215626ff60f66491e498e4611ce515a1",
+      "after": "89668a5e3d72d9d68ae6c8517b4bf69f137291c06ca0705514261b34a6ee0434"
+    },
+    "tests/browser/bank-identity.spec.ts": {
+      "before": "95597fcae24dc81fc820abd4ad54abe8cfae6abefa54505948926e47bbbfcd6c",
+      "after": "95597fcae24dc81fc820abd4ad54abe8cfae6abefa54505948926e47bbbfcd6c"
+    },
+    "tests/browser/draft-history.spec.ts": {
+      "before": "eb7598076e4b05bca7d751da1d71cc3a07b9a96cb7a3f63d6283953f931ef91a",
+      "after": "eb7598076e4b05bca7d751da1d71cc3a07b9a96cb7a3f63d6283953f931ef91a"
+    },
+    "tests/browser/draft-selection.spec.ts": {
+      "before": "6486668d81733bbadb676bbcf68f8c85cf51212997fc5e1f30e3d821412e84a3",
+      "after": "6486668d81733bbadb676bbcf68f8c85cf51212997fc5e1f30e3d821412e84a3"
+    },
+    "tests/browser/export-scope.spec.ts": {
+      "before": "cc2849d26642dd531de8845a81b94a9edb30f943a6e471e7969b4e4205d0ec74",
+      "after": "cc2849d26642dd531de8845a81b94a9edb30f943a6e471e7969b4e4205d0ec74"
+    },
+    "tests/browser/facility-entry.spec.ts": {
+      "before": "f41bf8bb173d8eb0ad6ebaa917ebb6921407b9f2200064ab779a6ce9fa0d23b5",
+      "after": "f41bf8bb173d8eb0ad6ebaa917ebb6921407b9f2200064ab779a6ce9fa0d23b5"
+    },
+    "tests/browser/facility-ux.spec.ts": {
+      "before": "6fe11cef6ccfb3898639484103cbb2605003f70b7f15abc3318c19f46dffd9f5",
+      "after": "6fe11cef6ccfb3898639484103cbb2605003f70b7f15abc3318c19f46dffd9f5"
+    },
+    "tests/browser/fnd-01.spec.ts": {
+      "before": "ecc3ab513658bd1de390ba93dde11a9aaf9419a33d04d4ee4df836c6291bf01f",
+      "after": "ecc3ab513658bd1de390ba93dde11a9aaf9419a33d04d4ee4df836c6291bf01f"
+    },
+    "tests/browser/guarantee-scope.spec.ts": {
+      "before": "84c5e9490d527d612b72bf077ecae6f3ba613f46bd59a8bfec1e0683e12d3a83",
+      "after": "84c5e9490d527d612b72bf077ecae6f3ba613f46bd59a8bfec1e0683e12d3a83"
+    },
+    "tests/browser/installments.spec.ts": {
+      "before": "10ec171755ca224cfa03fed46eb23a69cdda22c3f0c5c136dc6d03d4ae1d9231",
+      "after": "10ec171755ca224cfa03fed46eb23a69cdda22c3f0c5c136dc6d03d4ae1d9231"
+    },
+    "tests/browser/institution-directory.spec.ts": {
+      "before": "e9bd4c7079b1ed373a9b3bca89665991b64a562e9a0ab4c130fe68a5603eb960",
+      "after": "e9bd4c7079b1ed373a9b3bca89665991b64a562e9a0ab4c130fe68a5603eb960"
+    },
+    "tests/browser/navigation-search.spec.ts": {
+      "before": "a42b0b1b979be120ff4ef011a02101e326861b7d3cd89cc3a9fc60294755f421",
+      "after": "a42b0b1b979be120ff4ef011a02101e326861b7d3cd89cc3a9fc60294755f421"
+    },
+    "tests/browser/persistence.spec.ts": {
+      "before": "0045760bee0f59ec418d2320ea8ea662887f2e349b4f3fa7dd9546ed78339eb2",
+      "after": "0045760bee0f59ec418d2320ea8ea662887f2e349b4f3fa7dd9546ed78339eb2"
+    },
+    "tests/browser/readability.spec.ts": {
+      "before": "f65cbaf3ca89a07980563d5b451226ee464fc155a69e40bed77f1fa7dcabcb8c",
+      "after": "f65cbaf3ca89a07980563d5b451226ee464fc155a69e40bed77f1fa7dcabcb8c"
+    },
+    "tests/browser/refinement.spec.ts": {
+      "before": "038e014e1b64ec261bb747b151e6416036215d872e26c281c196962e48c593d6",
+      "after": "038e014e1b64ec261bb747b151e6416036215d872e26c281c196962e48c593d6"
+    },
+    "tests/browser/storage-loss.spec.ts": {
+      "before": "22ab8f968776a00449ae3ed76b15c051550ef67e918f4c3a56f94347b27f7365",
+      "after": "22ab8f968776a00449ae3ed76b15c051550ef67e918f4c3a56f94347b27f7365"
+    },
+    "tests/draft-history.test.ts": {
+      "before": "f2e17fab95003b9b80103706a62c18d55f4f960df7024ddbd91da46274cf5633",
+      "after": "f2e17fab95003b9b80103706a62c18d55f4f960df7024ddbd91da46274cf5633"
+    },
+    "tests/facility-entry.test.ts": {
+      "before": "429f0ddbba20fff8debf66c81aafc17d565269868ecb153c6b6fc02d1550fb03",
+      "after": "429f0ddbba20fff8debf66c81aafc17d565269868ecb153c6b6fc02d1550fb03"
+    },
+    "tests/finance.test.ts": {
+      "before": "9aaae9fc8f3e3034293f028778d34c3a9011ca26fecc6368746c0bcda843af97",
+      "after": "9aaae9fc8f3e3034293f028778d34c3a9011ca26fecc6368746c0bcda843af97"
+    },
+    "tests/institution-directory.test.ts": {
+      "before": "3947127aced4db30dd77c76fc52259ffd951daa14f9597833ecaa0f4296a7c03",
+      "after": "3947127aced4db30dd77c76fc52259ffd951daa14f9597833ecaa0f4296a7c03"
+    },
+    "tests/night-verification/calendar-date-validation.test.ts": {
+      "before": "33567b27d6b8e8e51d638c10b34256b314febe05e9b048b2786bc9842312507f",
+      "after": "33567b27d6b8e8e51d638c10b34256b314febe05e9b048b2786bc9842312507f"
+    },
+    "tests/night-verification/facility-zero-limit.test.ts": {
+      "before": "a52d07382d3a346a4625ba4c3afabd29e2a187dd3564ef629592d17f3d3baf35",
+      "after": "a52d07382d3a346a4625ba4c3afabd29e2a187dd3564ef629592d17f3d3baf35"
+    },
+    "tests/night-verification/installment-id-integrity.test.ts": {
+      "before": "37e1313c68d1946d3db0bc1fcd8eb179362959daf955972a67e71bd8d6030fb6",
+      "after": "37e1313c68d1946d3db0bc1fcd8eb179362959daf955972a67e71bd8d6030fb6"
+    },
+    "tests/night-verification/loan-id-integrity.test.ts": {
+      "before": "a2e2a8a71b177e61ac292183ce5ef209c2d16e4b3141eddde4c6458cb7ce08f2",
+      "after": "a2e2a8a71b177e61ac292183ce5ef209c2d16e4b3141eddde4c6458cb7ce08f2"
+    },
+    "tests/night-verification/lossless-payment-validation.test.ts": {
+      "before": "5c8b46b6ecf57e9c6539d948e02277233721a8a09b02362e948e5f8fa0ae6050",
+      "after": "5c8b46b6ecf57e9c6539d948e02277233721a8a09b02362e948e5f8fa0ae6050"
+    },
+    "tests/night-verification/lossless-stored-money-validation.test.ts": {
+      "before": "232fbfdc78e3b46470129b7fba2f6f9d909e638146b599a4f640a912eb9ffbd5",
+      "after": "232fbfdc78e3b46470129b7fba2f6f9d909e638146b599a4f640a912eb9ffbd5"
+    },
+    "tests/night-verification/negative-payment-validation.test.ts": {
+      "before": "79717e142479f9cf33bffd447cc49e3fdbcba7decda69357c4ca872865e0b25a",
+      "after": "79717e142479f9cf33bffd447cc49e3fdbcba7decda69357c4ca872865e0b25a"
+    },
+    "tests/repository.test.ts": {
+      "before": "35b3d45ce10c07dc6273c043efc32c0738b40cb3f031274436291ecee642b60a",
+      "after": "35b3d45ce10c07dc6273c043efc32c0738b40cb3f031274436291ecee642b60a"
+    },
+    "tests/workflows.test.ts": {
+      "before": "de6df7d23131fcd3ebfb5405708fe4bb813f0886a2e82730e7c199a16e459412",
+      "after": "de6df7d23131fcd3ebfb5405708fe4bb813f0886a2e82730e7c199a16e459412"
+    },
+    "tsconfig.json": {
+      "before": "be3f4ef47e2ce5b8dc6b93266e289eaa6f030c9b9ec9a487a5be654176de7af3",
+      "after": "be3f4ef47e2ce5b8dc6b93266e289eaa6f030c9b9ec9a487a5be654176de7af3"
+    },
+    "vite.config.ts": {
+      "before": "1bb114c9b7f24bbac76beb51436ef26c2452d383321ae2b2771084d0d641d2ab",
+      "after": "1bb114c9b7f24bbac76beb51436ef26c2452d383321ae2b2771084d0d641d2ab"
+    },
+    "vitest.config.ts": {
+      "before": "1ba6d2b5cb75229fd46a6b773c71d06ae1e9e55bb479def43674174b1c6c1456",
+      "after": "1ba6d2b5cb75229fd46a6b773c71d06ae1e9e55bb479def43674174b1c6c1456"
+    }
+  },
+  "original": {
+    "index.html": "c163698d866e84b006181f3f805129f260455e69cf4297b5d90af0c48d5f5505",
+    "package-lock.json": "e33d195213163af1e7a0f6cf234b4ca3c5c215ee4ca5f001de47bd09ecbdf22d",
+    "package.json": "ce89fc3e9f442b76b3aec16411593f34d18a84cf877c40e8cf3e766094a5fd64",
+    "playwright.config.ts": "9f9bb2fb1b93f37dd2b0fed7db70c15164bce8bf0280896720ea0f11b443b624",
+    "public/favicon.ico": "0efd70d37df99fe7a75dd5b5a61fd40445a5297b335a29c56c886e7cfded5446",
+    "public/institution-logos/SAF-001.png": "34b5702e8de79eedcd4d693d316d6c99141d432bae182d747bf74f935e9ae5dd",
+    "public/institution-logos/SAF-002.png": "e05c72fe048fdd4fbdd7122e98791f90ab005eb276194bfea4ef2f6bf5215811",
+    "public/institution-logos/SAF-003.png": "c0e9f4d61a489ae24c11bbfc2de380b007013c21b2e2cdf470b4a06c293b1fae",
+    "public/institution-logos/SAF-004.png": "76b2f63cc5f16004d21a8fe471081bb1caa17f1f587e96056a1a63c3c2f2fe37",
+    "public/institution-logos/SAF-005.png": "93e8ff8500282397da45c25b879ff4a9d5ca536c80007c838fca66935598848d",
+    "public/institution-logos/SAF-006.png": "a0b44972e317cc6bc4860351d575b339185d3206abc77522998e76ec08ee1593",
+    "public/institution-logos/SAF-008.png": "a19443ac98c3b65a74478ecce03cb620e49a550e2d31d14e0f677ce92902186d",
+    "public/institution-logos/SAF-009.png": "38e009ea9acbc7f7d94c4aea0f632ac539f7899ce95a8760738f17341e8d352a",
+    "public/institution-logos/SAF-010.png": "347a5edd06197e8252e2977b6b4dc19470e0af6f2016164328da1b83022d5dde",
+    "public/institution-logos/SAF-012.png": "cd142e8bfe17c6fbcb57f9e7c731cef5176b77abb793029130ec39360f79b646",
+    "public/institution-logos/SAF-014.png": "e5128d49603b015329910a29939494ac55085c3cd84adf50acffd1be67a5b68f",
+    "public/institution-logos/SAF-017.png": "aa4318725b5b12e201320952da389b3725d1cad36b8ab2097d20200d93e5ce35",
+    "public/institution-logos/SAF-018.png": "6b5530dc9c8a9ef2017abc04a68037fa9689f95eee4622a4d9225a59bebd347a",
+    "public/institution-logos/SAF-022.png": "a2be03d53813bbc1d3ab69f525c436208086805d303203c91919da4b5121b885",
+    "public/institution-logos/SAF-027.png": "a572e77799370d8e55f61b69d8ac2c88dc0614b3b845005fc5dad3b9ed5b46c6",
+    "public/institution-logos/SAF-028.png": "1870570bd2c448b6fa5c0cb572f78d82ad72ef6b5422e5fd884404a9f5481ef2",
+    "public/institution-logos/SAF-034.png": "c62adedc0eb689fd6f541b930d78244acade5b8831a6725cf8b8862ba1aff997",
+    "public/institution-logos/SAF-040.png": "bdb7633841c0c651fd1a01120388be0ce3a52856a84b8519b2cfa7369558b54c",
+    "public/institution-logos/SAF-042.png": "522975651272bf85c697c16614dddb8457ffdf5aa73320cde03e41538c785d38",
+    "public/institution-logos/SAF-045.png": "ee1c823dd55ffa955e3f1f4a7136ea783637d18703d2221449779ce406b47a19",
+    "public/institution-logos/SAF-046.png": "99bbe193f708df7d02c5799124b3e089b37fd0d1ad40fe5288ebd0f319dc1eef",
+    "public/institution-logos/SAF-050.png": "f0b9b1af7e7a74a5030062c17baad5aafa4a60adc1ff7f2c7b3d2cda03134b95",
+    "public/institution-logos/SAF-051.png": "12edcf9445363102fba7c4850668af303fdc68636e542604ca70848e5f653474",
+    "public/institution-logos/SAF-060.png": "f0b9f1e8b51586f8c2fc78b0dad5ceaf5cf1579340e26715e4854a29ece7bf6a",
+    "public/institution-logos/SAF-062.png": "401afc4ecff20b55475cbc675dd88af58e1b34efa059bf7d2e304be3c3c74aab",
+    "public/institution-logos/SAF-063.png": "b5ff139a7f9fb1b6c2488dbeb89117a7a2f6b02499f2cdb42798811b8a809095",
+    "public/institution-logos/SAF-068.png": "d18eaf738ec776467dced7dcfbb1e11a45c8c1135ca3f43643f934e4d7de997f",
+    "public/institution-logos/SAF-070.png": "ed99b746899c751d5bc88edd42c169840fdce9c819e4b231087e3c09d0872164",
+    "public/institution-logos/SAF-072.png": "ce2df1e6a135f7cbe412b6ef87d3171a3ab24992b2a12150764c08b1490a93b8",
+    "public/institution-logos/SAF-074.png": "99fe220edcea279026a55ee60f1c6ccaf41bac578e44379b602e25366004f3ec",
+    "public/institution-logos/SAF-075.png": "5ba69f79196732e1308f9d07c5d734b3e421ede67f0c91ce42f6bea2d71f323d",
+    "public/institution-logos/SAF-076.png": "a7b007e7e20ae9c37eadd013a3cca5b67d5a9377ebffaeebd8170cf7a890e8b6",
+    "public/institution-logos/SAF-077.png": "b0f610c45bb9d23bbb0bbe60230394e971662ffa628b77df8e56ca1de7b39dd3",
+    "public/institution-logos/SAF-078.png": "7c9d098fb277b4950532b4a37b716e4ae696e8ff295fc29cf1c4d621e2a3d0ef",
+    "public/institution-logos/SAF-079.png": "5fe2a8eb8921ed5e3773f63f3a38833c8ad707cfc9b5a1122790f7c637c8d0be",
+    "public/institution-logos/SAF-080.png": "cb013903e67fad48e1d9c36440aa165c1701d18d2c22c084084045f2597d3bff",
+    "public/institution-logos/SAF-083.png": "93415fe9d84a29187b17cb79499d28c9686807960b8cd60960acf6f589c06fd0",
+    "public/institution-logos/SAF-084.png": "22f782c4b69c47aab7d25ecaa42b31584c8ab33c3d1eeb2edea7557ccb5d516c",
+    "public/institution-logos/SAF-086.png": "2e0f6e593550ae44dea6e6ef05df8a1c504f3f4abc9fddedf9f53f41910bf522",
+    "public/institution-logos/SAF-089.png": "d790bc2e6f4493bf7ae1c9c7b318919a0809074c89f8fed9af28b7b24f5894eb",
+    "public/institution-logos/SAF-090.png": "c3131bd46beb4e73bff78ff07de18f4d167d9a6108c9b99dad089297ac147b17",
+    "public/institution-logos/SAF-092.png": "625db49dea158e4015d72b521bc92183434bc3d8e6652023d95eac0449716ae6",
+    "public/institution-logos/SAF-094.png": "9b936a4ddf1cbd442048cf73e4f42a30056fe010c85a40f36a1b78aaa5fb349b",
+    "public/institution-logos/SAF-095.png": "e928bd36789a8c7ec741e0f498da4ccb4226e73b1323cc66f825ac3531070bcd",
+    "public/institution-logos/SAF-098.png": "c23acb9473bb18cf5770cfd4e9cefaf8e68828ea44770a120a19532a4de97509",
+    "public/institution-logos/SAF-100.png": "8cc63b3002a250e0243ebd9c0fceab9b3b83517b094d852b9fcd82b9c8556fe0",
+    "public/institution-logos/SAF-102.png": "f6055a49dad39d089e6362b8ad92d94a2ccc414e2362723531d47fefe17d295d",
+    "public/institution-logos/SAF-104.png": "86c4fbe055182874e7591f6b5f9b56fd5a32f1de9626eeef93cff9a23c048d9c",
+    "public/institution-logos/SAF-107.png": "bc5034b14d22b53cbb26663e2b71a3f2b84563a44b54950c45830abd209c0a8f",
+    "public/institution-logos/SAF-110.png": "c50c864c1c8f1c3d01cc8cd74ced44aed04c79afb3d1a68d8623588b92390dcd",
+    "public/institution-logos/SAF-117.png": "c01ead1bd635be22c9d3d8fb0735c32d0af524d6db39d68ded0554ddd189fde5",
+    "public/institution-logos/SAF-120.png": "47667e37aae3889defecd0bc20015c0219b4d068242e780770e3f303a1a9ff98",
+    "public/institution-logos/SAF-131.png": "1f11f9d7c80106f8ca7ba4ad0e9c2952fc171d9a7be9fe83bcf01bd7b83a35fe",
+    "public/institution-logos/SAF-132.png": "4a23c29562438aab90f456a1c85d962ef4f96714f49b6b0e65defcb5b2a7fa5f",
+    "public/institution-logos/SAF-133.png": "a83a0373940eb224ffbbfdd0310f96761c79257224b7bcdc7eb1902df66b68d6",
+    "public/institution-logos/SAF-134.png": "49d64e953c5df52b75424ef0dab27c967b6472c95f878f8c5737c7289eaf2302",
+    "public/institution-logos/SAF-135.png": "d9d25b71a025cd2094632c1d2aec2e4a4c62c098babfc8cac73c068e5fc16133",
+    "public/institution-logos/SAF-136.png": "ff476a9e5b701f2c74d3fcf2039dbb320317d932a4b5c1867a7f35c31fa8f58e",
+    "public/institution-logos/SAF-137.png": "ad9b14bd705b35a52561fe105ba8b05fdd73bf3956535828f136029abc022211",
+    "public/institution-logos/SAF-138.png": "983a0b012a4c2b2c3b414a053f7e6c3d0c4b1a4c7398183d25caf32a8bdf869e",
+    "public/institution-logos/SAF-139.png": "cd6a08088af983b29a6c2db2be147600e816bf22546a4e64c3c9b96d78fa062c",
+    "public/institution-logos/SAF-140.png": "7c729b5d74e0e6c36e22a2977ca291bf84b622a3b2399299e2475235e8636747",
+    "public/institution-logos/SAF-141.png": "a02842228531571dd8a34e711619736b27d10ca07ddb959d5d9ff6f87fc6e5b2",
+    "public/institution-logos/SAF-142.png": "6a62fa8439e71a73d1a2d9f57b54d895aa3ff3b3499f18b897e5a973e22fccfe",
+    "public/institution-logos/SAF-143.png": "67a499430ca6a7192a80b53c6db903afb5c2433bc05cd6e8417c5d52ca2d461d",
+    "public/institution-logos/SAF-147.png": "485b0705c15d3b8706d3cd47870fd5e2619dc1c71a3c7f466e990b9dd98d230d",
+    "public/institution-logos/SAF-152.png": "e94ca56154359c8408717e05153b54c9c20ac57702ded6d5e0581603f5181ef0",
+    "public/institution-logos/SAF-153.png": "7641a0c8a28656efdf89d782d5fd4729c0616de9a33a5bf6d3d57db04863d320",
+    "src/app/App.tsx": "67f766367712c66cbd2ba79ef65fe68f9bdedb538878d36de005d8e2ecd10d5e",
+    "src/app/DataProvider.tsx": "76a7c6a1e0cdef5d22dfa333c8537d3a933a010dc282ea0aa0606676d486f8dd",
+    "src/app/modules.ts": "7b3be4326cfdee9f98675f5ba26b14418ab0ae3e1d4aceb165ec6e7f49c6601f",
+    "src/components/BankIdentity.tsx": "2de2469e1a20f4b4800fdc20b43cba64d609e0b8d880af9d9824f8cd691d3074",
+    "src/components/Charts.tsx": "adbc82a0d060578278f14d0f306dc728e93b2a6ecc2615ef214b6cf752dba26d",
+    "src/components/RecordEvidence.tsx": "9b40618b8dc0aa907662dc571886aea2124326eb24a5f3fcd952486ec3a18679",
+    "src/components/shared.tsx": "4126f8c3b0ffc33627955dda008e42e4681e89920e75cde5fb2376e207301e91",
+    "src/components/ui/button.tsx": "0b7ab8b7d8231413d23177e3cf73f82817ad9791ec915d7177a0d3c8b780d87a",
+    "src/components/ui/dialog.tsx": "3b41f62cc7e548b68c0cd4ce909ec1dfbfc08362729c8f076a175bf418c1b5c2",
+    "src/components/ui/tabs.tsx": "a6792ad0025779bf38738defbd7ad1de63f3f821f2c3f1e1c45d60c1b21e803c",
+    "src/data/saudiInstitutions.json": "f06ab8e72468db8b4352e12fa82d794fd4890d910297acd1ea8eabe0f8e2e895",
+    "src/domain/bankIdentity.ts": "26aa01e72e536353130a31982debdc0a12c5f3292c30dac8f59d79419d30af24",
+    "src/domain/finance.ts": "5e5f4131200709e14084e994e90897702d79da12b922554ca5c42291db09864f",
+    "src/domain/insights.ts": "d58b20def52c0ca3904fa51ab59b839c541679c9e72d6262524c0021cec94c87",
+    "src/domain/types.ts": "8a6133cacbe069c388b7ce84bb242010a81db44160adb1c512288156ff535ee4",
+    "src/features/InstitutionDirectory.tsx": "d43c27675d233eaa2e965cf44422b45f52d6f4439e1159560a9f7d1e7866b4a5",
+    "src/features/dashboard/Dashboard.tsx": "8de9d04796097ea80fa8394d48616d87809414059c8a3a7a6248c23ac14f15b3",
+    "src/features/dashboard/FacilityEvidence.tsx": "7a70e279c955dc5ef765056fb359de8934f223f958c7060f6337bcfa1deb3191",
+    "src/features/dashboard/PortfolioAnalysis.tsx": "b105b95198a0b5487f78a58726776c9a6a629f2eee04c423608d1141b64711c7",
+    "src/features/guarantees/ExtensionForm.tsx": "74ad6e5273518b3349a51b2b9b974e655584a25772189cc0478827d42a6cfb21",
+    "src/features/loans/DraftRevisionDetails.tsx": "54196afcba04105d03c75dfe298f613e0914b76f2325fdacd2725c4c1f9b368d",
+    "src/features/loans/InstallmentsPage.tsx": "1c1eb73a8d85f19c5491a155037dfe2b0232ece5bc71406a3506293083309ac1",
+    "src/features/loans/LoanInsights.tsx": "50192ff6abd9604bdc7ce3609dc7a30bce766e7b9ab03ccf307ba801e9f31bd5",
+    "src/features/loans/RecordDetails.tsx": "8d1451469c633eca0711b9e3de11344992ef959a71bdc48721f8ad4d79b6284f",
+    "src/features/loans/RecordForm.tsx": "0999bf5f45799741a89e60cc5d7143eaae49e1386adf3f2f7e4c6f4513c2c5e5",
+    "src/features/loans/RecordsPage.tsx": "57ae7747f05ba405d15b7a401e5f14805618fe433204f9358baa63a7ef4026aa",
+    "src/features/loans/WorkflowDialog.tsx": "84a82024308bd22356a0ee7888ee363a512bd7051ac88d287e56fb6cd87c0e8d",
+    "src/lib/utils.ts": "7aee500c55c5b7d030d16a7154e44a7c37368b49e850d2cbb65ff5cd5be483c4",
+    "src/main.tsx": "9a2fbf86a6f1ba868c8577d1804b6cb5af4929e9e27cf36fcfd398815b2dfd37",
+    "src/services/export.ts": "c995ca5c008fb14f3bc67f0507bfc4272d7f4095cfa9207351b3eaa1b7992a71",
+    "src/services/repository.ts": "62d6f0c7584485f0c363194f2d22739d62939f906dfa447aa781430bf351b79d",
+    "src/services/seed.ts": "4a298e6eaef010a66941e6687e4431c616ccd21e317bb11ad7c856fce690ba55",
+    "src/services/workflows.ts": "30bab0eddb28195d22122d58a6769e7a793f68a79a65a15eb6185e2076aa6cf8",
+    "src/styles/index.css": "93ec493f57226ccca13dde984b81d1698b1889d9628d192868d93ff2c5967d97",
+    "src/styles/refinement.css": "b9c1be4b4aa53e9518ad564855bbe816c49970663edcba12e7404b9999164004",
+    "tests/browser/app.spec.ts": "f6fc061f41078aa66e2c9c6e98c375c1fbb82a53f6701ec178144b2940fc377b",
+    "tests/browser/bank-identity.spec.ts": "95597fcae24dc81fc820abd4ad54abe8cfae6abefa54505948926e47bbbfcd6c",
+    "tests/browser/draft-history.spec.ts": "eb7598076e4b05bca7d751da1d71cc3a07b9a96cb7a3f63d6283953f931ef91a",
+    "tests/browser/draft-selection.spec.ts": "6486668d81733bbadb676bbcf68f8c85cf51212997fc5e1f30e3d821412e84a3",
+    "tests/browser/export-scope.spec.ts": "cc2849d26642dd531de8845a81b94a9edb30f943a6e471e7969b4e4205d0ec74",
+    "tests/browser/fnd-01.spec.ts": "ecc3ab513658bd1de390ba93dde11a9aaf9419a33d04d4ee4df836c6291bf01f",
+    "tests/browser/guarantee-scope.spec.ts": "84c5e9490d527d612b72bf077ecae6f3ba613f46bd59a8bfec1e0683e12d3a83",
+    "tests/browser/installments.spec.ts": "10ec171755ca224cfa03fed46eb23a69cdda22c3f0c5c136dc6d03d4ae1d9231",
+    "tests/browser/institution-directory.spec.ts": "e9bd4c7079b1ed373a9b3bca89665991b64a562e9a0ab4c130fe68a5603eb960",
+    "tests/browser/navigation-search.spec.ts": "a42b0b1b979be120ff4ef011a02101e326861b7d3cd89cc3a9fc60294755f421",
+    "tests/browser/persistence.spec.ts": "0045760bee0f59ec418d2320ea8ea662887f2e349b4f3fa7dd9546ed78339eb2",
+    "tests/browser/readability.spec.ts": "f65cbaf3ca89a07980563d5b451226ee464fc155a69e40bed77f1fa7dcabcb8c",
+    "tests/browser/refinement.spec.ts": "038e014e1b64ec261bb747b151e6416036215d872e26c281c196962e48c593d6",
+    "tests/draft-history.test.ts": "f2e17fab95003b9b80103706a62c18d55f4f960df7024ddbd91da46274cf5633",
+    "tests/finance.test.ts": "9aaae9fc8f3e3034293f028778d34c3a9011ca26fecc6368746c0bcda843af97",
+    "tests/institution-directory.test.ts": "3947127aced4db30dd77c76fc52259ffd951daa14f9597833ecaa0f4296a7c03",
+    "tests/night-verification/calendar-date-validation.test.ts": "33567b27d6b8e8e51d638c10b34256b314febe05e9b048b2786bc9842312507f",
+    "tests/night-verification/facility-zero-limit.test.ts": "a52d07382d3a346a4625ba4c3afabd29e2a187dd3564ef629592d17f3d3baf35",
+    "tests/night-verification/installment-id-integrity.test.ts": "37e1313c68d1946d3db0bc1fcd8eb179362959daf955972a67e71bd8d6030fb6",
+    "tests/night-verification/loan-id-integrity.test.ts": "a2e2a8a71b177e61ac292183ce5ef209c2d16e4b3141eddde4c6458cb7ce08f2",
+    "tests/night-verification/lossless-payment-validation.test.ts": "5c8b46b6ecf57e9c6539d948e02277233721a8a09b02362e948e5f8fa0ae6050",
+    "tests/night-verification/lossless-stored-money-validation.test.ts": "232fbfdc78e3b46470129b7fba2f6f9d909e638146b599a4f640a912eb9ffbd5",
+    "tests/night-verification/negative-payment-validation.test.ts": "79717e142479f9cf33bffd447cc49e3fdbcba7decda69357c4ca872865e0b25a",
+    "tests/repository.test.ts": "35b3d45ce10c07dc6273c043efc32c0738b40cb3f031274436291ecee642b60a",
+    "tests/workflows.test.ts": "de6df7d23131fcd3ebfb5405708fe4bb813f0886a2e82730e7c199a16e459412",
+    "tsconfig.json": "be3f4ef47e2ce5b8dc6b93266e289eaa6f030c9b9ec9a487a5be654176de7af3",
+    "vite.config.ts": "1bb114c9b7f24bbac76beb51436ef26c2452d383321ae2b2771084d0d641d2ab",
+    "vitest.config.ts": "1ba6d2b5cb75229fd46a6b773c71d06ae1e9e55bb479def43674174b1c6c1456",
+    "src/domain/facilityDrafts.ts": "33bc10b40b04cf1b325b59a4016be073e5b2bcac150f82aa72e97d565c987478",
+    "src/features/facilities/FacilitiesPage.tsx": "e1f53193de9aabb32a1b06478653a7ab178de23d7e209ff847642df974522ee8",
+    "src/features/facilities/FacilityHistory.tsx": "7da8fbeef5ca0f4d1d81b0c966b700786f2dfcba3a2c48bb8297f542f16757cd",
+    "src/features/facilities/facilities.css": "bcbebdf555c5eff3e182f426526f87e1d33737aab15208f122ab8d1836c8255a",
+    "tests/browser/facility-entry.spec.ts": "f41bf8bb173d8eb0ad6ebaa917ebb6921407b9f2200064ab779a6ce9fa0d23b5",
+    "tests/browser/facility-ux.spec.ts": "6fe11cef6ccfb3898639484103cbb2605003f70b7f15abc3318c19f46dffd9f5",
+    "tests/browser/storage-loss.spec.ts": "22ab8f968776a00449ae3ed76b15c051550ef67e918f4c3a56f94347b27f7365",
+    "tests/facility-entry.test.ts": "429f0ddbba20fff8debf66c81aafc17d565269868ecb153c6b6fc02d1550fb03",
+    "AGENTS.md": "9d504464d76eea2b416de630759b7b63497d0a2ac74df8b8b527c858734f4f64",
+    "AI_DEVELOPMENT_GUIDE.md": "9da1a5c482d5d6daff08fc9b5538c69c0b896d95bdfcf3ef3cddbbaec08d6fd5",
+    "CHANGELOG.md": "e6db6886f1bb05dd219e59a63adfa5d09961b97115fa6281b2e33fc28f9219d9",
+    "REQUIREMENTS.md": "fe25fc88aea5152a1d9f14a53c32d1ed419ba2d45c3e4dd6e19ccea6c0d95b66"
+  },
+  "prior-trial": {
+    "src/main.tsx": "9a2fbf86a6f1ba868c8577d1804b6cb5af4929e9e27cf36fcfd398815b2dfd37",
+    "src/app/App.tsx": "fdc45372258e1d61ec51e66e999c4cfcd864604c25897c5f2a6f1dffd3d3b9ea",
+    "src/app/DataProvider.tsx": "76a7c6a1e0cdef5d22dfa333c8537d3a933a010dc282ea0aa0606676d486f8dd",
+    "src/app/modules.ts": "7b3be4326cfdee9f98675f5ba26b14418ab0ae3e1d4aceb165ec6e7f49c6601f",
+    "src/components/BankIdentity.tsx": "2de2469e1a20f4b4800fdc20b43cba64d609e0b8d880af9d9824f8cd691d3074",
+    "src/components/Charts.tsx": "adbc82a0d060578278f14d0f306dc728e93b2a6ecc2615ef214b6cf752dba26d",
+    "src/components/RecordEvidence.tsx": "9b40618b8dc0aa907662dc571886aea2124326eb24a5f3fcd952486ec3a18679",
+    "src/components/shared.tsx": "4126f8c3b0ffc33627955dda008e42e4681e89920e75cde5fb2376e207301e91",
+    "src/data/saudiInstitutions.json": "f06ab8e72468db8b4352e12fa82d794fd4890d910297acd1ea8eabe0f8e2e895",
+    "src/domain/bankIdentity.ts": "26aa01e72e536353130a31982debdc0a12c5f3292c30dac8f59d79419d30af24",
+    "src/domain/facilityDrafts.ts": "33bc10b40b04cf1b325b59a4016be073e5b2bcac150f82aa72e97d565c987478",
+    "src/domain/finance.ts": "5e5f4131200709e14084e994e90897702d79da12b922554ca5c42291db09864f",
+    "src/domain/insights.ts": "d58b20def52c0ca3904fa51ab59b839c541679c9e72d6262524c0021cec94c87",
+    "src/domain/types.ts": "8a6133cacbe069c388b7ce84bb242010a81db44160adb1c512288156ff535ee4",
+    "src/features/InstitutionDirectory.tsx": "d43c27675d233eaa2e965cf44422b45f52d6f4439e1159560a9f7d1e7866b4a5",
+    "src/lib/utils.ts": "7aee500c55c5b7d030d16a7154e44a7c37368b49e850d2cbb65ff5cd5be483c4",
+    "src/services/backup.ts": "7bf7b2c1717ac184634f0fe7eac9cee0788df619b5149822313a40738d2b168a",
+    "src/services/export.ts": "c995ca5c008fb14f3bc67f0507bfc4272d7f4095cfa9207351b3eaa1b7992a71",
+    "src/services/repository.ts": "41f0bec4c20ba2bdadaeae3936183b152ba82217b0c360df9fa2aa98cb685f99",
+    "src/services/seed.ts": "4a298e6eaef010a66941e6687e4431c616ccd21e317bb11ad7c856fce690ba55",
+    "src/services/workflows.ts": "30bab0eddb28195d22122d58a6769e7a793f68a79a65a15eb6185e2076aa6cf8",
+    "src/styles/index.css": "93ec493f57226ccca13dde984b81d1698b1889d9628d192868d93ff2c5967d97",
+    "src/styles/refinement.css": "b9c1be4b4aa53e9518ad564855bbe816c49970663edcba12e7404b9999164004",
+    "src/features/backup/BackupPanel.tsx": "552bf1ad4f723a261beb1a2358d9191a844ccb5e998b132364137ff95b9525e6",
+    "src/features/dashboard/Dashboard.tsx": "8de9d04796097ea80fa8394d48616d87809414059c8a3a7a6248c23ac14f15b3",
+    "src/features/dashboard/FacilityEvidence.tsx": "7a70e279c955dc5ef765056fb359de8934f223f958c7060f6337bcfa1deb3191",
+    "src/features/dashboard/PortfolioAnalysis.tsx": "b105b95198a0b5487f78a58726776c9a6a629f2eee04c423608d1141b64711c7",
+    "src/features/facilities/facilities.css": "bcbebdf555c5eff3e182f426526f87e1d33737aab15208f122ab8d1836c8255a",
+    "src/features/facilities/FacilitiesPage.tsx": "e1f53193de9aabb32a1b06478653a7ab178de23d7e209ff847642df974522ee8",
+    "src/features/facilities/FacilityHistory.tsx": "7da8fbeef5ca0f4d1d81b0c966b700786f2dfcba3a2c48bb8297f542f16757cd",
+    "src/features/guarantees/ExtensionForm.tsx": "74ad6e5273518b3349a51b2b9b974e655584a25772189cc0478827d42a6cfb21",
+    "src/features/loans/DraftRevisionDetails.tsx": "54196afcba04105d03c75dfe298f613e0914b76f2325fdacd2725c4c1f9b368d",
+    "src/features/loans/InstallmentsPage.tsx": "1c1eb73a8d85f19c5491a155037dfe2b0232ece5bc71406a3506293083309ac1",
+    "src/features/loans/LoanInsights.tsx": "50192ff6abd9604bdc7ce3609dc7a30bce766e7b9ab03ccf307ba801e9f31bd5",
+    "src/features/loans/RecordDetails.tsx": "8d1451469c633eca0711b9e3de11344992ef959a71bdc48721f8ad4d79b6284f",
+    "src/features/loans/RecordForm.tsx": "0999bf5f45799741a89e60cc5d7143eaae49e1386adf3f2f7e4c6f4513c2c5e5",
+    "src/features/loans/RecordsPage.tsx": "57ae7747f05ba405d15b7a401e5f14805618fe433204f9358baa63a7ef4026aa",
+    "src/features/loans/WorkflowDialog.tsx": "84a82024308bd22356a0ee7888ee363a512bd7051ac88d287e56fb6cd87c0e8d",
+    "src/components/ui/button.tsx": "0b7ab8b7d8231413d23177e3cf73f82817ad9791ec915d7177a0d3c8b780d87a",
+    "src/components/ui/dialog.tsx": "3b41f62cc7e548b68c0cd4ce909ec1dfbfc08362729c8f076a175bf418c1b5c2",
+    "src/components/ui/tabs.tsx": "a6792ad0025779bf38738defbd7ad1de63f3f821f2c3f1e1c45d60c1b21e803c",
+    "tests/backup.test.ts": "d851d76b74de78e184d885566b4264a8633e6d097f362d58673b91501bd98326",
+    "tests/draft-history.test.ts": "f2e17fab95003b9b80103706a62c18d55f4f960df7024ddbd91da46274cf5633",
+    "tests/facility-entry.test.ts": "429f0ddbba20fff8debf66c81aafc17d565269868ecb153c6b6fc02d1550fb03",
+    "tests/finance.test.ts": "9aaae9fc8f3e3034293f028778d34c3a9011ca26fecc6368746c0bcda843af97",
+    "tests/institution-directory.test.ts": "3947127aced4db30dd77c76fc52259ffd951daa14f9597833ecaa0f4296a7c03",
+    "tests/repository.test.ts": "35b3d45ce10c07dc6273c043efc32c0738b40cb3f031274436291ecee642b60a",
+    "tests/workflows.test.ts": "de6df7d23131fcd3ebfb5405708fe4bb813f0886a2e82730e7c199a16e459412",
+    "tests/browser/app.spec.ts": "f6fc061f41078aa66e2c9c6e98c375c1fbb82a53f6701ec178144b2940fc377b",
+    "tests/browser/backup.spec.ts": "f82d9a7f7e4642d91ada6e23d64ff750215626ff60f66491e498e4611ce515a1",
+    "tests/browser/bank-identity.spec.ts": "95597fcae24dc81fc820abd4ad54abe8cfae6abefa54505948926e47bbbfcd6c",
+    "tests/browser/draft-history.spec.ts": "eb7598076e4b05bca7d751da1d71cc3a07b9a96cb7a3f63d6283953f931ef91a",
+    "tests/browser/draft-selection.spec.ts": "6486668d81733bbadb676bbcf68f8c85cf51212997fc5e1f30e3d821412e84a3",
+    "tests/browser/export-scope.spec.ts": "cc2849d26642dd531de8845a81b94a9edb30f943a6e471e7969b4e4205d0ec74",
+    "tests/browser/facility-entry.spec.ts": "f41bf8bb173d8eb0ad6ebaa917ebb6921407b9f2200064ab779a6ce9fa0d23b5",
+    "tests/browser/facility-ux.spec.ts": "6fe11cef6ccfb3898639484103cbb2605003f70b7f15abc3318c19f46dffd9f5",
+    "tests/browser/fnd-01.spec.ts": "ecc3ab513658bd1de390ba93dde11a9aaf9419a33d04d4ee4df836c6291bf01f",
+    "tests/browser/guarantee-scope.spec.ts": "84c5e9490d527d612b72bf077ecae6f3ba613f46bd59a8bfec1e0683e12d3a83",
+    "tests/browser/installments.spec.ts": "10ec171755ca224cfa03fed46eb23a69cdda22c3f0c5c136dc6d03d4ae1d9231",
+    "tests/browser/institution-directory.spec.ts": "e9bd4c7079b1ed373a9b3bca89665991b64a562e9a0ab4c130fe68a5603eb960",
+    "tests/browser/navigation-search.spec.ts": "a42b0b1b979be120ff4ef011a02101e326861b7d3cd89cc3a9fc60294755f421",
+    "tests/browser/persistence.spec.ts": "0045760bee0f59ec418d2320ea8ea662887f2e349b4f3fa7dd9546ed78339eb2",
+    "tests/browser/readability.spec.ts": "f65cbaf3ca89a07980563d5b451226ee464fc155a69e40bed77f1fa7dcabcb8c",
+    "tests/browser/refinement.spec.ts": "038e014e1b64ec261bb747b151e6416036215d872e26c281c196962e48c593d6",
+    "tests/browser/storage-loss.spec.ts": "22ab8f968776a00449ae3ed76b15c051550ef67e918f4c3a56f94347b27f7365",
+    "tests/browser/trial-race.spec.ts": "bd9cc08696206fda8537f90ab3dedec4d22a9cd205c27815cafcf313d50b0ef1",
+    "tests/night-verification/calendar-date-validation.test.ts": "33567b27d6b8e8e51d638c10b34256b314febe05e9b048b2786bc9842312507f",
+    "tests/night-verification/facility-zero-limit.test.ts": "a52d07382d3a346a4625ba4c3afabd29e2a187dd3564ef629592d17f3d3baf35",
+    "tests/night-verification/installment-id-integrity.test.ts": "37e1313c68d1946d3db0bc1fcd8eb179362959daf955972a67e71bd8d6030fb6",
+    "tests/night-verification/loan-id-integrity.test.ts": "a2e2a8a71b177e61ac292183ce5ef209c2d16e4b3141eddde4c6458cb7ce08f2",
+    "tests/night-verification/lossless-payment-validation.test.ts": "5c8b46b6ecf57e9c6539d948e02277233721a8a09b02362e948e5f8fa0ae6050",
+    "tests/night-verification/lossless-stored-money-validation.test.ts": "232fbfdc78e3b46470129b7fba2f6f9d909e638146b599a4f640a912eb9ffbd5",
+    "tests/night-verification/negative-payment-validation.test.ts": "79717e142479f9cf33bffd447cc49e3fdbcba7decda69357c4ca872865e0b25a",
+    "public/favicon.ico": "0efd70d37df99fe7a75dd5b5a61fd40445a5297b335a29c56c886e7cfded5446",
+    "public/institution-logos/SAF-001.png": "34b5702e8de79eedcd4d693d316d6c99141d432bae182d747bf74f935e9ae5dd",
+    "public/institution-logos/SAF-002.png": "e05c72fe048fdd4fbdd7122e98791f90ab005eb276194bfea4ef2f6bf5215811",
+    "public/institution-logos/SAF-003.png": "c0e9f4d61a489ae24c11bbfc2de380b007013c21b2e2cdf470b4a06c293b1fae",
+    "public/institution-logos/SAF-004.png": "76b2f63cc5f16004d21a8fe471081bb1caa17f1f587e96056a1a63c3c2f2fe37",
+    "public/institution-logos/SAF-005.png": "93e8ff8500282397da45c25b879ff4a9d5ca536c80007c838fca66935598848d",
+    "public/institution-logos/SAF-006.png": "a0b44972e317cc6bc4860351d575b339185d3206abc77522998e76ec08ee1593",
+    "public/institution-logos/SAF-008.png": "a19443ac98c3b65a74478ecce03cb620e49a550e2d31d14e0f677ce92902186d",
+    "public/institution-logos/SAF-009.png": "38e009ea9acbc7f7d94c4aea0f632ac539f7899ce95a8760738f17341e8d352a",
+    "public/institution-logos/SAF-010.png": "347a5edd06197e8252e2977b6b4dc19470e0af6f2016164328da1b83022d5dde",
+    "public/institution-logos/SAF-012.png": "cd142e8bfe17c6fbcb57f9e7c731cef5176b77abb793029130ec39360f79b646",
+    "public/institution-logos/SAF-014.png": "e5128d49603b015329910a29939494ac55085c3cd84adf50acffd1be67a5b68f",
+    "public/institution-logos/SAF-017.png": "aa4318725b5b12e201320952da389b3725d1cad36b8ab2097d20200d93e5ce35",
+    "public/institution-logos/SAF-018.png": "6b5530dc9c8a9ef2017abc04a68037fa9689f95eee4622a4d9225a59bebd347a",
+    "public/institution-logos/SAF-022.png": "a2be03d53813bbc1d3ab69f525c436208086805d303203c91919da4b5121b885",
+    "public/institution-logos/SAF-027.png": "a572e77799370d8e55f61b69d8ac2c88dc0614b3b845005fc5dad3b9ed5b46c6",
+    "public/institution-logos/SAF-028.png": "1870570bd2c448b6fa5c0cb572f78d82ad72ef6b5422e5fd884404a9f5481ef2",
+    "public/institution-logos/SAF-034.png": "c62adedc0eb689fd6f541b930d78244acade5b8831a6725cf8b8862ba1aff997",
+    "public/institution-logos/SAF-040.png": "bdb7633841c0c651fd1a01120388be0ce3a52856a84b8519b2cfa7369558b54c",
+    "public/institution-logos/SAF-042.png": "522975651272bf85c697c16614dddb8457ffdf5aa73320cde03e41538c785d38",
+    "public/institution-logos/SAF-045.png": "ee1c823dd55ffa955e3f1f4a7136ea783637d18703d2221449779ce406b47a19",
+    "public/institution-logos/SAF-046.png": "99bbe193f708df7d02c5799124b3e089b37fd0d1ad40fe5288ebd0f319dc1eef",
+    "public/institution-logos/SAF-050.png": "f0b9b1af7e7a74a5030062c17baad5aafa4a60adc1ff7f2c7b3d2cda03134b95",
+    "public/institution-logos/SAF-051.png": "12edcf9445363102fba7c4850668af303fdc68636e542604ca70848e5f653474",
+    "public/institution-logos/SAF-060.png": "f0b9f1e8b51586f8c2fc78b0dad5ceaf5cf1579340e26715e4854a29ece7bf6a",
+    "public/institution-logos/SAF-062.png": "401afc4ecff20b55475cbc675dd88af58e1b34efa059bf7d2e304be3c3c74aab",
+    "public/institution-logos/SAF-063.png": "b5ff139a7f9fb1b6c2488dbeb89117a7a2f6b02499f2cdb42798811b8a809095",
+    "public/institution-logos/SAF-068.png": "d18eaf738ec776467dced7dcfbb1e11a45c8c1135ca3f43643f934e4d7de997f",
+    "public/institution-logos/SAF-070.png": "ed99b746899c751d5bc88edd42c169840fdce9c819e4b231087e3c09d0872164",
+    "public/institution-logos/SAF-072.png": "ce2df1e6a135f7cbe412b6ef87d3171a3ab24992b2a12150764c08b1490a93b8",
+    "public/institution-logos/SAF-074.png": "99fe220edcea279026a55ee60f1c6ccaf41bac578e44379b602e25366004f3ec",
+    "public/institution-logos/SAF-075.png": "5ba69f79196732e1308f9d07c5d734b3e421ede67f0c91ce42f6bea2d71f323d",
+    "public/institution-logos/SAF-076.png": "a7b007e7e20ae9c37eadd013a3cca5b67d5a9377ebffaeebd8170cf7a890e8b6",
+    "public/institution-logos/SAF-077.png": "b0f610c45bb9d23bbb0bbe60230394e971662ffa628b77df8e56ca1de7b39dd3",
+    "public/institution-logos/SAF-078.png": "7c9d098fb277b4950532b4a37b716e4ae696e8ff295fc29cf1c4d621e2a3d0ef",
+    "public/institution-logos/SAF-079.png": "5fe2a8eb8921ed5e3773f63f3a38833c8ad707cfc9b5a1122790f7c637c8d0be",
+    "public/institution-logos/SAF-080.png": "cb013903e67fad48e1d9c36440aa165c1701d18d2c22c084084045f2597d3bff",
+    "public/institution-logos/SAF-083.png": "93415fe9d84a29187b17cb79499d28c9686807960b8cd60960acf6f589c06fd0",
+    "public/institution-logos/SAF-084.png": "22f782c4b69c47aab7d25ecaa42b31584c8ab33c3d1eeb2edea7557ccb5d516c",
+    "public/institution-logos/SAF-086.png": "2e0f6e593550ae44dea6e6ef05df8a1c504f3f4abc9fddedf9f53f41910bf522",
+    "public/institution-logos/SAF-089.png": "d790bc2e6f4493bf7ae1c9c7b318919a0809074c89f8fed9af28b7b24f5894eb",
+    "public/institution-logos/SAF-090.png": "c3131bd46beb4e73bff78ff07de18f4d167d9a6108c9b99dad089297ac147b17",
+    "public/institution-logos/SAF-092.png": "625db49dea158e4015d72b521bc92183434bc3d8e6652023d95eac0449716ae6",
+    "public/institution-logos/SAF-094.png": "9b936a4ddf1cbd442048cf73e4f42a30056fe010c85a40f36a1b78aaa5fb349b",
+    "public/institution-logos/SAF-095.png": "e928bd36789a8c7ec741e0f498da4ccb4226e73b1323cc66f825ac3531070bcd",
+    "public/institution-logos/SAF-098.png": "c23acb9473bb18cf5770cfd4e9cefaf8e68828ea44770a120a19532a4de97509",
+    "public/institution-logos/SAF-100.png": "8cc63b3002a250e0243ebd9c0fceab9b3b83517b094d852b9fcd82b9c8556fe0",
+    "public/institution-logos/SAF-102.png": "f6055a49dad39d089e6362b8ad92d94a2ccc414e2362723531d47fefe17d295d",
+    "public/institution-logos/SAF-104.png": "86c4fbe055182874e7591f6b5f9b56fd5a32f1de9626eeef93cff9a23c048d9c",
+    "public/institution-logos/SAF-107.png": "bc5034b14d22b53cbb26663e2b71a3f2b84563a44b54950c45830abd209c0a8f",
+    "public/institution-logos/SAF-110.png": "c50c864c1c8f1c3d01cc8cd74ced44aed04c79afb3d1a68d8623588b92390dcd",
+    "public/institution-logos/SAF-117.png": "c01ead1bd635be22c9d3d8fb0735c32d0af524d6db39d68ded0554ddd189fde5",
+    "public/institution-logos/SAF-120.png": "47667e37aae3889defecd0bc20015c0219b4d068242e780770e3f303a1a9ff98",
+    "public/institution-logos/SAF-131.png": "1f11f9d7c80106f8ca7ba4ad0e9c2952fc171d9a7be9fe83bcf01bd7b83a35fe",
+    "public/institution-logos/SAF-132.png": "4a23c29562438aab90f456a1c85d962ef4f96714f49b6b0e65defcb5b2a7fa5f",
+    "public/institution-logos/SAF-133.png": "a83a0373940eb224ffbbfdd0310f96761c79257224b7bcdc7eb1902df66b68d6",
+    "public/institution-logos/SAF-134.png": "49d64e953c5df52b75424ef0dab27c967b6472c95f878f8c5737c7289eaf2302",
+    "public/institution-logos/SAF-135.png": "d9d25b71a025cd2094632c1d2aec2e4a4c62c098babfc8cac73c068e5fc16133",
+    "public/institution-logos/SAF-136.png": "ff476a9e5b701f2c74d3fcf2039dbb320317d932a4b5c1867a7f35c31fa8f58e",
+    "public/institution-logos/SAF-137.png": "ad9b14bd705b35a52561fe105ba8b05fdd73bf3956535828f136029abc022211",
+    "public/institution-logos/SAF-138.png": "983a0b012a4c2b2c3b414a053f7e6c3d0c4b1a4c7398183d25caf32a8bdf869e",
+    "public/institution-logos/SAF-139.png": "cd6a08088af983b29a6c2db2be147600e816bf22546a4e64c3c9b96d78fa062c",
+    "public/institution-logos/SAF-140.png": "7c729b5d74e0e6c36e22a2977ca291bf84b622a3b2399299e2475235e8636747",
+    "public/institution-logos/SAF-141.png": "a02842228531571dd8a34e711619736b27d10ca07ddb959d5d9ff6f87fc6e5b2",
+    "public/institution-logos/SAF-142.png": "6a62fa8439e71a73d1a2d9f57b54d895aa3ff3b3499f18b897e5a973e22fccfe",
+    "public/institution-logos/SAF-143.png": "67a499430ca6a7192a80b53c6db903afb5c2433bc05cd6e8417c5d52ca2d461d",
+    "public/institution-logos/SAF-147.png": "485b0705c15d3b8706d3cd47870fd5e2619dc1c71a3c7f466e990b9dd98d230d",
+    "public/institution-logos/SAF-152.png": "e94ca56154359c8408717e05153b54c9c20ac57702ded6d5e0581603f5181ef0",
+    "public/institution-logos/SAF-153.png": "7641a0c8a28656efdf89d782d5fd4729c0616de9a33a5bf6d3d57db04863d320",
+    "trial.config.ts": "4e346f2c2b4c404b828b80fc7c00341d1bcadffec72bf176b5bcdb4b57598d69",
+    "trial.identity.ts": "3d5b744345c5ccff59435b06cf913f296fac68ae13099918bbed6b8d19acea47",
+    "trial.server.mjs": "785c4186308071ae1a4e0c57386aed0c01e18f4684113b87a3d1b426a55a6798",
+    "package.json": "ce89fc3e9f442b76b3aec16411593f34d18a84cf877c40e8cf3e766094a5fd64",
+    "package-lock.json": "e33d195213163af1e7a0f6cf234b4ca3c5c215ee4ca5f001de47bd09ecbdf22d",
+    "../identity.py": "08dc8e848676e0009f654c5ba110f10f3adc7b99d5a283d821bbd037efdae6cf",
+    "../PRODUCT-INTEGRATION.diff": "4e00c022def9a9f21b511ec352e664eeeb057612368cbbde560d7315dab0e7ee",
+    "../build-post.json": "e4f71150593f3456394a0b10aa3bd8bb3b9492ad8ac2d40724d2ab80368b5152",
+    "../logs/post-race.log": "2ad85ac7067b8b598848eaec1aac0831ce1576bd052c793fd4b768fbae209059"
+  }
+}
