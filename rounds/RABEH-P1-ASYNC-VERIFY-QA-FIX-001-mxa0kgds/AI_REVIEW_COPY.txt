@@ -1,0 +1,337 @@
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/REPORT-AR.md | BYTES: 2014 =====
+# RABEH-P1-ASYNC-VERIFY-QA-FIX-001
+
+**PASS داخل QA الحالية.** اختبار إعادة الإنتاج قبل الإصلاح أثبت ظهور VERIFIED بجوار اختيار JSON بديل أثناء هاش الملف القديم. بعد الإصلاح الست حالات المؤجلة نجحوا، بما فيها استبدال الإيصال بنفس الاسم، حل ورفض الطلب بعد remount، وfinally قديمة مع طلب أحدث. اختبار Playwright الكامل وVitest الكامل وTypeScript وVite نجحوا.
+
+المنتج اتغير في BackupPanel.tsx فقط، والاختبار اتضاف في backup.spec.ts. التحقق الآن مربوط بجيل الطلب وهوية الملف والإيصال الحالية. لا تغيير في التشفير/البصمات أو الإيصالات أو طبقة التخزين. في اختبارات Export/Verify المصطنعة لم تظهر كتابة في الواجهات المراقبة، وStorageLoss عبر التبويبات فضل يمنع الحفظ حتى بعد استرجاع المفتاح. اختبارات قراءة الملف والإيصال الفعليين من القرص وP1 UX السابقة عدت.
+
+نسخة QA هي QA-P1-mx8qgvzb/site. الأصل والنسخة الثالثة طابقوا البصمات المرصودة، وGit فضل بطبيعته الأصلية. قسم FINAL-TEST-RESULTS فيه أعداد وexit codes فعلية. قسم RED-BEFORE-GREEN بيوثق فشل إعادة الإنتاج ثم إخفاق تجهيز remount الأول وطريقة التحقق من فصل المكوّن. مفيش تشغيل للنسخة الثالثة أو تجربة دمج جديدة أو نقل للأصل. حالة RBM-ISS-0012 تظل OPEN.
+
+القيد الباقي إن إعادة الإنتاج برمجية على Chromium داخل QA. الخطوة التالية مراجعة مستقلة للحزمة، وبعدها تفويض منفصل لأي تجربة دمج جديدة.
+
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/REPORT-AR.md =====
+
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/ROOT-CAUSE.md | BYTES: 1512 =====
+# السبب وإصلاحه في QA
+
+قبل الإصلاح، verify كان بياخد الملف والإيصال من React state ويستنى verifyBackup، وبعدها ينشر النتيجة ويفك busy حتى لو الطلب بقى قديم. disabled منع تفاعل الواجهة العادي، لكن اختبار FileList مع change أثبت إن الملف الظاهر ممكن يتبدل برمجيًا وهو معطّل. VERIFIED كان للبايتات القديمة؛ البصمة ما اعتمدتش الملف البديل.
+
+BackupPanel.tsx:20–42 و53–63 و72–93 و111–116 بيستخدم جيل تحقق متزايد وحالة mounted بــcleanup متزامن من useLayoutEffect. الملف والإيصال بيتاخدوا مباشرة من الحقلين، وبتتقارن هوية الكائنين بـ File identity وقت نشر أي نتيجة أو خطأ. تغيير اختيار أو إلغاؤه أو تجهيز تصدير أو بدء تحقق أحدث أو فك تركيب اللوحة يبطل الطلب القديم. prepare وverify بيملكوا حالتي busy مستقلتين. finally القديم ما يفكش busy للطلب الأحدث. لو حصل اختلاف في FileList بدون حدث، الطلب الحالي لا ينشر، وينهي حالته بدون اعتماد الاختيار.
+
+دوال SHA-256 والـbackup envelope وrepository وFix D وFAC خارج نطاق الـdiff. مفيش تبعيات جديدة أو Restore/Import.
+
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/ROOT-CAUSE.md =====
+
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/RACE-TEST-MATRIX.md | BYTES: 2452 =====
+# مصفوفة اختبارات السباق
+
+|الحالة|التحقق|النتيجة|
+|---|---|---|
+|A استبدال JSON أثناء digest|النتيجة فاضية والإيصال القديم اتمسح، وإعادة تحقق نجحت|PASS|
+|B استبدال الإيصال بنفس الاسم وبايتات مختلفة|الطلب القديم ما اعتمدش الاختيار الجديد|PASS|
+|C cancel ثم تجهيز تصدير والطلب القديم بيرفض|الاختيارات فضلت عند cancel، وPREPARED الجديدة فضلت من غير FAILED قديمة|PASS|
+|D مغادرة ثم رجوع وresolve|تأكدنا من خروج اللوحة؛ رجعت باختيارات فاضية وقدرت تتحقق من جديد|PASS|
+|D مغادرة ثم رجوع وreject|مفيش FAILED قديمة، والتحقق الجديد اشتغل|PASS|
+|E عمليتان متداخلتان والقديمة خلصت أولاً|العملية الجديدة حافظت على busy، ونتيجتها وحدها ظهرت لما اكتملت|PASS|
+|F سلوك P1 و1072|تنزيل وقراءة من القرص، VERIFIED وUNVERIFIED، إيصال غلط، ملف مش صالح، cancel، export reset، تحذير plaintext وStorageLoss|PASS|
+
+الـdigest Promise تحت سيطرة الاختبار. انتظار الإكمال مربوط بحالة الـgate وقراءة الإيصال عند النجاح، ثم إتاحة render للواجهة. مفيش انتظار بزمن ثابت للبصمة. لكل حالة اتراقب console/page error وunhandledrejection، واتقارنت snapshot التخزين قبل وبعد، واتحققت صفر عمليات كتابة في الواجهات اللي بيراقبها monitor. تجهيز fixture قبل نافذة القياس. اختبارات التخزين تغطي Storage وIndexedDB وCache وdocument.cookie في حدود spies الموجودة؛ لا تفحص كل محتوى داخل cache أو DB.
+
+NOT TESTED — تكرار الاستبدال أثناء الانتظار بنقرات عادية، التفاعل مع حوار اختيار الملفات الأصلي لنظام التشغيل، متصفحات غير Chromium، وتمثيل كل ترتيب ممكن لعمليات متزامنة. UNVERIFIED العادية اتغطت في P1، وفرع النجاح المتأخر بيستخدم نفس بوابة النشر لكل حالات النتيجة.
+
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/RACE-TEST-MATRIX.md =====
+
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/RED-BEFORE-GREEN.md | BYTES: 1059 =====
+# من إعادة الإنتاج للإصلاح
+
+- red، exit 1 وحالة واحدة فشلت. أثناء انتظار digest، الملف المعروض اتغير لاسم replacement.json. اللوج سجّل VERIFIED للملف الأول. ده حصل قبل تغيير BackupPanel.
+- green الأول، exit 1. 5 نجحوا وواحد وقف في تجهيز remount قبل ما الوعد القديم يتحل. التحقق من الحقل لقى الاختيار القديم مع بقاء اللوحة معطلة. الانتقال الراجع كان ممكن يحصل قبل اكتمال تحميل صفحة التسهيلات المؤجلة. زودنا انتظار ظهور عنوان التسهيلات واختفاء حقل النسخ قبل الرجوع لإثبات إعادة التركيب فعلاً. اختبار red وتوقعات النتائج كما هي.
+- race-final، exit 0. الست حالات نجحت. اتعادت كمان في Playwright الكامل. لا retries آلية. لوج المحاولات الأولى محفوظ.
+
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/RED-BEFORE-GREEN.md =====
+
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/FINAL-TEST-RESULTS.md | BYTES: 1075 =====
+# نتائج التشغيل الفعلية
+
+مجلد التشغيل QA-P1-mx8qgvzb/site. السيرفر Vite على 127.0.0.1:47847، strictPort، وreuseExistingServer:false. Playwright شغّل Chrome بسياقات مؤقتة وملفات تنزيل معزولة. retries=0 وforbid-only. الأوامر الدقيقة في SANITIZED-LOGS/commands.txt.
+
+|التشغيل|نجح|فشل|تخطّي|exit|
+|---|---:|---:|---:|---:|
+|red|0|1|0|1|
+|green|5|1|0|1|
+|race-final|6|0|0|0|
+|p1-browser|7|0|0|0|
+|p1-unit|7|0|0|0|
+|safety-browser|19|0|0|0|
+|safety-unit|31|0|0|0|
+|vitest-full|402|0|0|0|
+|playwright-full|94|0|0|0|
+|tsc|—|—|0|0|
+|build|—|—|0|0|
+
+TypeScript وVite build نجحوا على المصدر النهائي. تحذيرات Vite عن Zod annotations وحجم chunks، وفي Playwright تحذير NO_COLOR. مفيش إعادة محاولة آلية. إثبات فشل red وتشخيص إخفاق harness الأول في RED-BEFORE-GREEN.md. هوية QA المستخدمة qa-source-sha256-c65c70dab9990677d218aa30d0992dc266f4067c02318e0f70bcd3ebd7470cd6.
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/FINAL-TEST-RESULTS.md =====
+
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/ORIGINAL-AND-TRIAL-UNCHANGED.md | BYTES: 1111 =====
+# حماية المصادر
+
+CONFIRMED — الأصل fix/rbm-0011-f01-f05-persistence-safety عند 02e4da67da02d5aa324e679c13354593ef221696. Git status قبل وبعد مطابق، index فاضي، و148 SHA-256 مطابقة. الأدلة المحمية الـ21 اتراجعت أسماؤها وأحجامها وتوقيتات تعديلها فقط. النسخة الثالثة اتراجع 151 مسار في نطاق المصدر والاختبارات والـassets وملفات harness والـbuild manifest والـdiff ولوج السباق القديم، وبصماتهم وقائمة ملفات المصدر والاختبارات والـassets طابقت ما قبل الإصلاح. مفيش تشغيل من النسخة الثالثة. نطاق الإثبات هو الملفات المفحوصة.
+
+QA اتقارنت مع 1072 عبر 149 ملف. التغيير الوحيد في مسارَي changed-files.txt. راجع source-hashes.json للبصمات قبل وبعد. docs/ENGINEERING_PLAYBOOK.md غير موجود. لم يتعمل git stage/commit/push أو قراءة تخزين المالك.
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/ORIGINAL-AND-TRIAL-UNCHANGED.md =====
+
+===== BEGIN FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/focused.diff | BYTES: 11577 =====
+--- a/src/features/backup/BackupPanel.tsx
++++ b/src/features/backup/BackupPanel.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useId, useRef, useState } from 'react';
++import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
+ import { repository } from '../../services/repository';
+ import { prepareBackup, verifyBackup, rescueWarning } from '../../services/backup';
+ 
+@@ -13,24 +13,35 @@
+ export default function BackupPanel() {
+   const [copy,setCopy] = useState<Prepared>();
+   const [file,setFile] = useState<File>();
+-  const [receipt,setReceipt] = useState<File>();
+   const [status,setStatus] = useState('');
+-  const [busy,setBusy] = useState(false);
++  const [preparing,setPreparing] = useState(false);
++  const [verifying,setVerifying] = useState(false);
++  const busy = preparing || verifying;
++  const verificationGeneration = useRef(0);
++  const mounted = useRef(false);
+   const backupInput = useRef<HTMLInputElement>(null);
+   const receiptInput = useRef<HTMLInputElement>(null);
+   const verificationGroup = useRef<HTMLFieldSetElement>(null);
+   const warningId = useId();
+ 
+-  useEffect(() => {
+-    const group = verificationGroup.current;
+-    if (!group) return;
+-    const clearResult = () => setStatus('');
+-    group.addEventListener('cancel', clearResult, true);
+-    return () => group.removeEventListener('cancel', clearResult, true);
++  const invalidateVerification = useCallback(() => {
++    verificationGeneration.current++;
++    setVerifying(false);
++    setStatus('');
+   }, []);
+ 
++  useLayoutEffect(() => {
++    mounted.current = true;
++    const group = verificationGroup.current;
++    group?.addEventListener('cancel', invalidateVerification, true);
++    return () => {
++      mounted.current = false;
++      verificationGeneration.current++;
++      group?.removeEventListener('cancel', invalidateVerification, true);
++    };
++  }, [invalidateVerification]);
++
+   function clearReceipt() {
+-    setReceipt(undefined);
+     if (receiptInput.current) receiptInput.current.value = '';
+   }
+   function failed(error: unknown) {
+@@ -39,7 +50,8 @@
+     setStatus('FAILED — ' + message);
+   }
+   async function prepare() {
+-    setBusy(true); setCopy(undefined); setStatus('');
++    invalidateVerification();
++    setPreparing(true); setCopy(undefined);
+     setFile(undefined);
+     if (backupInput.current) backupInput.current.value = '';
+     clearReceipt();
+@@ -47,7 +59,7 @@
+       const captured = repository.captureBackup();
+       const result = await prepareBackup(captured, message => window.confirm(message));
+       setCopy(result); setStatus('PREPARED — الملف جاهز للتنزيل.');
+-    } catch (error) { failed(error); } finally { setBusy(false); }
++    } catch (error) { failed(error); } finally { setPreparing(false); }
+   }
+   function start(part: 'file' | 'receipt') {
+     if (!copy) return;
+@@ -58,10 +70,26 @@
+     } catch (error) { failed(error); }
+   }
+   async function verify() {
+-    if (!file) return;
+-    setBusy(true); setStatus('');
+-    try { const result = await verifyBackup(file,receipt); setStatus(result.status + ' — ' + result.message); }
+-    catch (error) { failed(error); } finally { setBusy(false); }
++    const selectedFile = backupInput.current?.files?.[0];
++    if (!selectedFile) return;
++    const selectedReceipt = receiptInput.current?.files?.[0];
++    const generation = ++verificationGeneration.current;
++    const ownsVerification = () => mounted.current && generation === verificationGeneration.current;
++    const matchesSelection = () => selectedFile === backupInput.current?.files?.[0]
++      && selectedReceipt === receiptInput.current?.files?.[0];
++
++    setVerifying(true); setStatus('');
++    try {
++      const result = await verifyBackup(selectedFile, selectedReceipt);
++      if (ownsVerification() && matchesSelection()) setStatus(result.status + ' — ' + result.message);
++    } catch (error) {
++      if (ownsVerification() && matchesSelection()) failed(error);
++    } finally {
++      if (ownsVerification()) {
++        if (matchesSelection()) setVerifying(false);
++        else invalidateVerification();
++      }
++    }
+   }
+   return <section className="panel" dir="rtl" aria-label="نسخة البيانات">
+     <h1>النسخ الاحتياطي والتحقق</h1>
+@@ -83,12 +111,9 @@
+       <label>ملف النسخة <input ref={backupInput} type="file" onChange={e => {
+         setFile(e.currentTarget.files?.[0]);
+         clearReceipt();
+-        setStatus('');
++        invalidateVerification();
+       }} /></label>
+-      <label>إيصال البصمة <input ref={receiptInput} type="file" onChange={e => {
+-        setReceipt(e.currentTarget.files?.[0]);
+-        setStatus('');
+-      }} /></label>
++      <label>إيصال البصمة <input ref={receiptInput} type="file" onChange={invalidateVerification} /></label>
+       <button disabled={!file} onClick={verify}>تحقق من الملف</button>
+     </fieldset>
+     <p role="status">{status}</p>
+--- a/tests/browser/backup.spec.ts
++++ b/tests/browser/backup.spec.ts
+@@ -220,3 +220,131 @@
+   await expect(panel.getByRole('button', {name: 'تنزيل ملف النسخة'})).toHaveCount(0);
+ });
+ 
++
++type DigestGate = {
++  entered: boolean;
++  settled: boolean;
++  release: (resolve: boolean) => void;
++};
++type RaceProbe = { gates: DigestGate[]; receiptReads: number; rejections: string[] };
++
++async function controlDigest(page: Page) {
++  await page.evaluate(() => {
++    const probe: RaceProbe = {gates: [], receiptReads: 0, rejections: []};
++    Object.assign(window, {backupRace: probe});
++    window.addEventListener('unhandledrejection', e => probe.rejections.push(String(e.reason)));
++    const originalDigest = crypto.subtle.digest.bind(crypto.subtle);
++    crypto.subtle.digest = async (algorithm, data) => {
++      const gate = probe.gates.find(g => !g.entered);
++      if (!gate) return originalDigest(algorithm, data);
++      gate.entered = true;
++      try {
++        if (!(await new Promise<boolean>(release => { gate.release = release; }))) {
++          throw Error('synthetic digest rejection');
++        }
++        return await originalDigest(algorithm, data);
++      } finally {
++        gate.settled = true;
++      }
++    };
++    const originalRead = Blob.prototype.arrayBuffer;
++    Blob.prototype.arrayBuffer = async function () {
++      const buffer = await originalRead.call(this);
++      if (this instanceof File && this.name.endsWith('.sha256')) probe.receiptReads++;
++      return buffer;
++    };
++  });
++}
++
++async function settleDigest(page: Page, index: number, resolve: boolean) {
++  const priorReads = await page.evaluate(() => Reflect.get(window, 'backupRace').receiptReads);
++  await page.evaluate(({index, resolve}) => Reflect.get(window, 'backupRace').gates[index].release(resolve), {index, resolve});
++  await page.waitForFunction(({index, resolve, priorReads}) => {
++    const probe = Reflect.get(window, 'backupRace') as RaceProbe;
++    return probe.gates[index].settled && (!resolve || probe.receiptReads > priorReads);
++  }, {index, resolve, priorReads});
++  // Allow React to render the settled promise's result before asserting it was suppressed.
++  await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
++}
++
++for (const scenario of ['replace JSON', 'replace receipt', 'reject after cancel and prepare',
++  'resolve after remount', 'reject after remount', 'old finally while newer verify is pending'] as const) {
++  test('P1 async race — ' + scenario, async ({page}, info) => {
++    const errors: string[] = [];
++    page.on('pageerror', error => errors.push(error.message));
++    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
++    await setup(page);
++    const before = await snapshot(page);
++    await monitor(page);
++
++    await click(page, 'تجهيز النسخة');
++    await mkdir(info.outputDir, {recursive:true});
++    const json = await saveDownload(page, 'تنزيل ملف النسخة', info.outputDir);
++    const sha = await saveDownload(page, 'تنزيل إيصال SHA-256', info.outputDir);
++    const backup = page.getByLabel('ملف النسخة');
++    const receipt = page.getByLabel('إيصال البصمة');
++    const button = page.getByRole('button', {name:'تحقق من الملف'});
++    await controlDigest(page);
++
++    async function startDeferred(index: number) {
++      await page.evaluate(() => {
++        const probe = Reflect.get(window, 'backupRace') as RaceProbe;
++        probe.gates.push({entered: false, settled: false, release: () => {}});
++      });
++      await verify(page, json, sha);
++      await page.waitForFunction(index => (Reflect.get(window, 'backupRace') as RaceProbe).gates[index].entered, index);
++      await expect(button).toBeDisabled();
++      await expect(backup).toBeDisabled();
++    }
++
++    await startDeferred(0);
++    if (scenario.startsWith('replace')) {
++      const input = scenario === 'replace JSON' ? backup : receipt;
++      const name = scenario === 'replace JSON' ? 'replacement.json' : sha.split(/[\\/]/).pop()!;
++      await input.evaluate((el: HTMLInputElement, name) => {
++        const transfer = new DataTransfer();
++        transfer.items.add(new File(['{}'], name));
++        el.files = transfer.files;
++        el.dispatchEvent(new Event('change', {bubbles: true}));
++      }, name);
++      expect((await input.inputValue()).endsWith(name)).toBe(true);
++    } else if (scenario === 'reject after cancel and prepare') {
++      await backup.dispatchEvent('cancel', {bubbles:true});
++      await expect(backup).not.toHaveValue('');
++      await expect(receipt).not.toHaveValue('');
++      await click(page, 'تجهيز النسخة');
++      await expect(status(page)).toContainText(/^PREPARED/);
++    } else if (scenario.endsWith('remount')) {
++      await page.getByRole('link', {name:'التسهيلات البنكية'}).click();
++      // The lazy destination must commit before returning, so this is a real remount.
++      await expect(page.getByRole('heading', {name:'مسودات الشركات والتسهيلات'})).toBeVisible();
++      await expect(backup).toHaveCount(0);
++      await page.getByRole('link', {name:'النسخ الاحتياطي'}).click();
++      await expect(backup).toHaveValue('');
++      await expect(receipt).toHaveValue('');
++    } else {
++      await receipt.dispatchEvent('cancel', {bubbles:true});
++      await startDeferred(1);
++    }
++
++    await settleDigest(page, 0, !scenario.startsWith('reject'));
++    if (scenario === 'reject after cancel and prepare') await expect(status(page)).toContainText(/^PREPARED/);
++    else await expect(status(page)).toBeEmpty();
++
++    if (scenario === 'replace JSON') await expect(receipt).toHaveValue('');
++    if (scenario === 'old finally while newer verify is pending') {
++      await expect(button).toBeDisabled();
++      await expect(receipt).toBeDisabled();
++      await settleDigest(page, 1, true);
++      await expect(status(page)).toContainText(/^VERIFIED/);
++    }
++    if (scenario.startsWith('replace')) await expect(button).toBeEnabled();
++    await verify(page, json, sha);
++    await expect(status(page)).toContainText(/^VERIFIED/);
++    expect(errors).toEqual([]);
++    expect(await page.evaluate(() => (Reflect.get(window, 'backupRace') as RaceProbe).rejections)).toEqual([]);
++    expect(await page.evaluate(() => Reflect.get(window, 'qaWrites'))).toEqual([]);
++    expect(await snapshot(page)).toEqual(before);
++  });
++}
++
+
+===== END FILE: RABEH-P1-ASYNC-VERIFY-QA-FIX-001-mxa0kgds/focused.diff =====
