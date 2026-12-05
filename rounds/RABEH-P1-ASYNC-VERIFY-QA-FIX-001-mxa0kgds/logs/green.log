@@ -1,0 +1,50 @@
+> bashair-finance@0.1.0 test:e2e
+> playwright test --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-green backup.spec.ts -g P1 async race
+
+[WebServer] (node:26104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:4544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\browser\backup.spec.ts:272:3 › P1 async race — replace JSON (1.5s)
+  ok 2 tests\browser\backup.spec.ts:272:3 › P1 async race — replace receipt (1.0s)
+  ok 3 tests\browser\backup.spec.ts:272:3 › P1 async race — reject after cancel and prepare (972ms)
+  x  4 tests\browser\backup.spec.ts:272:3 › P1 async race — resolve after remount (5.9s)
+(node:2124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 5 tests\browser\backup.spec.ts:272:3 › P1 async race — reject after remount (1.1s)
+  ok 6 tests\browser\backup.spec.ts:272:3 › P1 async race — old finally while newer verify is pending (1.0s)
+
+
+  1) tests\browser\backup.spec.ts:272:3 › P1 async race — resolve after remount ────────────────────
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('ملف النسخة')
+    Expected: ""
+    Received: "C:\\fakepath\\rabeh-2026-12-05T06-13-36-231Z.json"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('ملف النسخة') with timeout 5000ms
+      - waiting for getByLabel('ملف النسخة')
+        14 × locator resolved to <input type="file"/>
+           - unexpected value "C:\fakepath\rabeh-2026-12-05T06-13-36-231Z.json"
+
+
+      318 |       await page.getByRole('link', {name:'التسهيلات البنكية'}).click();
+      319 |       await page.getByRole('link', {name:'النسخ الاحتياطي'}).click();
+    > 320 |       await expect(backup).toHaveValue('');
+          |                            ^
+      321 |       await expect(receipt).toHaveValue('');
+      322 |     } else {
+      323 |       await receipt.dispatchEvent('cancel', {bubbles:true});
+        at D:\Projects\Reports\Finance\Loans\QA-P1-mx8qgvzb\site\tests\browser\backup.spec.ts:320:28
+
+    Error Context: ..\async-mxa0kgds\results-green\backup-P1-async-race-—-resolve-after-remount\error-context.md
+
+  1 failed
+    tests\browser\backup.spec.ts:272:3 › P1 async race — resolve after remount ─────────────────────
+  5 passed (14.8s)
