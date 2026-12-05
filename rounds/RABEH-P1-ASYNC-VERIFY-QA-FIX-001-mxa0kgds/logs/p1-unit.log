@@ -1,0 +1,12 @@
+> bashair-finance@0.1.0 test
+> vitest run tests/backup.test.ts
+
+
+ RUN  v3.2.7 D:/Projects/Reports/Finance/Loans/QA-P1-mx8qgvzb/site
+
+ ✓ tests/backup.test.ts (7 tests) 191ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  09:14:55
+   Duration  1.17s (transform 109ms, setup 0ms, collect 243ms, tests 191ms, environment 0ms, prepare 326ms)
