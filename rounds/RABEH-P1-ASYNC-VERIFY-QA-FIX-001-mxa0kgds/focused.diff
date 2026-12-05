@@ -1,0 +1,252 @@
+--- a/src/features/backup/BackupPanel.tsx
++++ b/src/features/backup/BackupPanel.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useId, useRef, useState } from 'react';
++import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
+ import { repository } from '../../services/repository';
+ import { prepareBackup, verifyBackup, rescueWarning } from '../../services/backup';
+ 
+@@ -13,24 +13,35 @@
+ export default function BackupPanel() {
+   const [copy,setCopy] = useState<Prepared>();
+   const [file,setFile] = useState<File>();
+-  const [receipt,setReceipt] = useState<File>();
+   const [status,setStatus] = useState('');
+-  const [busy,setBusy] = useState(false);
++  const [preparing,setPreparing] = useState(false);
++  const [verifying,setVerifying] = useState(false);
++  const busy = preparing || verifying;
++  const verificationGeneration = useRef(0);
++  const mounted = useRef(false);
+   const backupInput = useRef<HTMLInputElement>(null);
+   const receiptInput = useRef<HTMLInputElement>(null);
+   const verificationGroup = useRef<HTMLFieldSetElement>(null);
+   const warningId = useId();
+ 
+-  useEffect(() => {
+-    const group = verificationGroup.current;
+-    if (!group) return;
+-    const clearResult = () => setStatus('');
+-    group.addEventListener('cancel', clearResult, true);
+-    return () => group.removeEventListener('cancel', clearResult, true);
++  const invalidateVerification = useCallback(() => {
++    verificationGeneration.current++;
++    setVerifying(false);
++    setStatus('');
+   }, []);
+ 
++  useLayoutEffect(() => {
++    mounted.current = true;
++    const group = verificationGroup.current;
++    group?.addEventListener('cancel', invalidateVerification, true);
++    return () => {
++      mounted.current = false;
++      verificationGeneration.current++;
++      group?.removeEventListener('cancel', invalidateVerification, true);
++    };
++  }, [invalidateVerification]);
++
+   function clearReceipt() {
+-    setReceipt(undefined);
+     if (receiptInput.current) receiptInput.current.value = '';
+   }
+   function failed(error: unknown) {
+@@ -39,7 +50,8 @@
+     setStatus('FAILED — ' + message);
+   }
+   async function prepare() {
+-    setBusy(true); setCopy(undefined); setStatus('');
++    invalidateVerification();
++    setPreparing(true); setCopy(undefined);
+     setFile(undefined);
+     if (backupInput.current) backupInput.current.value = '';
+     clearReceipt();
+@@ -47,7 +59,7 @@
+       const captured = repository.captureBackup();
+       const result = await prepareBackup(captured, message => window.confirm(message));
+       setCopy(result); setStatus('PREPARED — الملف جاهز للتنزيل.');
+-    } catch (error) { failed(error); } finally { setBusy(false); }
++    } catch (error) { failed(error); } finally { setPreparing(false); }
+   }
+   function start(part: 'file' | 'receipt') {
+     if (!copy) return;
+@@ -58,10 +70,26 @@
+     } catch (error) { failed(error); }
+   }
+   async function verify() {
+-    if (!file) return;
+-    setBusy(true); setStatus('');
+-    try { const result = await verifyBackup(file,receipt); setStatus(result.status + ' — ' + result.message); }
+-    catch (error) { failed(error); } finally { setBusy(false); }
++    const selectedFile = backupInput.current?.files?.[0];
++    if (!selectedFile) return;
++    const selectedReceipt = receiptInput.current?.files?.[0];
++    const generation = ++verificationGeneration.current;
++    const ownsVerification = () => mounted.current && generation === verificationGeneration.current;
++    const matchesSelection = () => selectedFile === backupInput.current?.files?.[0]
++      && selectedReceipt === receiptInput.current?.files?.[0];
++
++    setVerifying(true); setStatus('');
++    try {
++      const result = await verifyBackup(selectedFile, selectedReceipt);
++      if (ownsVerification() && matchesSelection()) setStatus(result.status + ' — ' + result.message);
++    } catch (error) {
++      if (ownsVerification() && matchesSelection()) failed(error);
++    } finally {
++      if (ownsVerification()) {
++        if (matchesSelection()) setVerifying(false);
++        else invalidateVerification();
++      }
++    }
+   }
+   return <section className="panel" dir="rtl" aria-label="نسخة البيانات">
+     <h1>النسخ الاحتياطي والتحقق</h1>
+@@ -83,12 +111,9 @@
+       <label>ملف النسخة <input ref={backupInput} type="file" onChange={e => {
+         setFile(e.currentTarget.files?.[0]);
+         clearReceipt();
+-        setStatus('');
++        invalidateVerification();
+       }} /></label>
+-      <label>إيصال البصمة <input ref={receiptInput} type="file" onChange={e => {
+-        setReceipt(e.currentTarget.files?.[0]);
+-        setStatus('');
+-      }} /></label>
++      <label>إيصال البصمة <input ref={receiptInput} type="file" onChange={invalidateVerification} /></label>
+       <button disabled={!file} onClick={verify}>تحقق من الملف</button>
+     </fieldset>
+     <p role="status">{status}</p>
+--- a/tests/browser/backup.spec.ts
++++ b/tests/browser/backup.spec.ts
+@@ -220,3 +220,131 @@
+   await expect(panel.getByRole('button', {name: 'تنزيل ملف النسخة'})).toHaveCount(0);
+ });
+ 
++
++type DigestGate = {
++  entered: boolean;
++  settled: boolean;
++  release: (resolve: boolean) => void;
++};
++type RaceProbe = { gates: DigestGate[]; receiptReads: number; rejections: string[] };
++
++async function controlDigest(page: Page) {
++  await page.evaluate(() => {
++    const probe: RaceProbe = {gates: [], receiptReads: 0, rejections: []};
++    Object.assign(window, {backupRace: probe});
++    window.addEventListener('unhandledrejection', e => probe.rejections.push(String(e.reason)));
++    const originalDigest = crypto.subtle.digest.bind(crypto.subtle);
++    crypto.subtle.digest = async (algorithm, data) => {
++      const gate = probe.gates.find(g => !g.entered);
++      if (!gate) return originalDigest(algorithm, data);
++      gate.entered = true;
++      try {
++        if (!(await new Promise<boolean>(release => { gate.release = release; }))) {
++          throw Error('synthetic digest rejection');
++        }
++        return await originalDigest(algorithm, data);
++      } finally {
++        gate.settled = true;
++      }
++    };
++    const originalRead = Blob.prototype.arrayBuffer;
++    Blob.prototype.arrayBuffer = async function () {
++      const buffer = await originalRead.call(this);
++      if (this instanceof File && this.name.endsWith('.sha256')) probe.receiptReads++;
++      return buffer;
++    };
++  });
++}
++
++async function settleDigest(page: Page, index: number, resolve: boolean) {
++  const priorReads = await page.evaluate(() => Reflect.get(window, 'backupRace').receiptReads);
++  await page.evaluate(({index, resolve}) => Reflect.get(window, 'backupRace').gates[index].release(resolve), {index, resolve});
++  await page.waitForFunction(({index, resolve, priorReads}) => {
++    const probe = Reflect.get(window, 'backupRace') as RaceProbe;
++    return probe.gates[index].settled && (!resolve || probe.receiptReads > priorReads);
++  }, {index, resolve, priorReads});
++  // Allow React to render the settled promise's result before asserting it was suppressed.
++  await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
++}
++
++for (const scenario of ['replace JSON', 'replace receipt', 'reject after cancel and prepare',
++  'resolve after remount', 'reject after remount', 'old finally while newer verify is pending'] as const) {
++  test('P1 async race — ' + scenario, async ({page}, info) => {
++    const errors: string[] = [];
++    page.on('pageerror', error => errors.push(error.message));
++    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
++    await setup(page);
++    const before = await snapshot(page);
++    await monitor(page);
++
++    await click(page, 'تجهيز النسخة');
++    await mkdir(info.outputDir, {recursive:true});
++    const json = await saveDownload(page, 'تنزيل ملف النسخة', info.outputDir);
++    const sha = await saveDownload(page, 'تنزيل إيصال SHA-256', info.outputDir);
++    const backup = page.getByLabel('ملف النسخة');
++    const receipt = page.getByLabel('إيصال البصمة');
++    const button = page.getByRole('button', {name:'تحقق من الملف'});
++    await controlDigest(page);
++
++    async function startDeferred(index: number) {
++      await page.evaluate(() => {
++        const probe = Reflect.get(window, 'backupRace') as RaceProbe;
++        probe.gates.push({entered: false, settled: false, release: () => {}});
++      });
++      await verify(page, json, sha);
++      await page.waitForFunction(index => (Reflect.get(window, 'backupRace') as RaceProbe).gates[index].entered, index);
++      await expect(button).toBeDisabled();
++      await expect(backup).toBeDisabled();
++    }
++
++    await startDeferred(0);
++    if (scenario.startsWith('replace')) {
++      const input = scenario === 'replace JSON' ? backup : receipt;
++      const name = scenario === 'replace JSON' ? 'replacement.json' : sha.split(/[\\/]/).pop()!;
++      await input.evaluate((el: HTMLInputElement, name) => {
++        const transfer = new DataTransfer();
++        transfer.items.add(new File(['{}'], name));
++        el.files = transfer.files;
++        el.dispatchEvent(new Event('change', {bubbles: true}));
++      }, name);
++      expect((await input.inputValue()).endsWith(name)).toBe(true);
++    } else if (scenario === 'reject after cancel and prepare') {
++      await backup.dispatchEvent('cancel', {bubbles:true});
++      await expect(backup).not.toHaveValue('');
++      await expect(receipt).not.toHaveValue('');
++      await click(page, 'تجهيز النسخة');
++      await expect(status(page)).toContainText(/^PREPARED/);
++    } else if (scenario.endsWith('remount')) {
++      await page.getByRole('link', {name:'التسهيلات البنكية'}).click();
++      // The lazy destination must commit before returning, so this is a real remount.
++      await expect(page.getByRole('heading', {name:'مسودات الشركات والتسهيلات'})).toBeVisible();
++      await expect(backup).toHaveCount(0);
++      await page.getByRole('link', {name:'النسخ الاحتياطي'}).click();
++      await expect(backup).toHaveValue('');
++      await expect(receipt).toHaveValue('');
++    } else {
++      await receipt.dispatchEvent('cancel', {bubbles:true});
++      await startDeferred(1);
++    }
++
++    await settleDigest(page, 0, !scenario.startsWith('reject'));
++    if (scenario === 'reject after cancel and prepare') await expect(status(page)).toContainText(/^PREPARED/);
++    else await expect(status(page)).toBeEmpty();
++
++    if (scenario === 'replace JSON') await expect(receipt).toHaveValue('');
++    if (scenario === 'old finally while newer verify is pending') {
++      await expect(button).toBeDisabled();
++      await expect(receipt).toBeDisabled();
++      await settleDigest(page, 1, true);
++      await expect(status(page)).toContainText(/^VERIFIED/);
++    }
++    if (scenario.startsWith('replace')) await expect(button).toBeEnabled();
++    await verify(page, json, sha);
++    await expect(status(page)).toContainText(/^VERIFIED/);
++    expect(errors).toEqual([]);
++    expect(await page.evaluate(() => (Reflect.get(window, 'backupRace') as RaceProbe).rejections)).toEqual([]);
++    expect(await page.evaluate(() => Reflect.get(window, 'qaWrites'))).toEqual([]);
++    expect(await snapshot(page)).toEqual(before);
++  });
++}
++
