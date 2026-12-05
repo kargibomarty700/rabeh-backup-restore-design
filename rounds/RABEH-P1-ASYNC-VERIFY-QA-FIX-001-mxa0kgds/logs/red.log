@@ -1,0 +1,47 @@
+> bashair-finance@0.1.0 test:e2e
+> playwright test --config qa.config.ts --retries=0 --output ../async-mxa0kgds/results-red backup.spec.ts -g P1 async race — replace JSON
+
+[WebServer] (node:20568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:20520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 tests\browser\backup.spec.ts:272:3 › P1 async race — replace JSON (6.8s)
+
+
+  1) tests\browser\backup.spec.ts:272:3 › P1 async race — replace JSON ─────────────────────────────
+
+    Error: expect(locator).toBeEmpty() failed
+
+    Locator:  getByRole('status').last()
+    Expected: empty
+    Received: notEmpty
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEmpty" getByRole('status').last() with timeout 5000ms
+      - waiting for getByRole('status').last()
+        14 × locator resolved to <p role="status">VERIFIED — تم فحص البنية والطول وبصمة البيانات وب…</p>
+           - unexpected value "notEmpty"
+
+
+      327 |     await settleDigest(page, 0, !scenario.startsWith('reject'));
+      328 |     if (scenario === 'reject after cancel and prepare') await expect(status(page)).toContainText(/^PREPARED/);
+    > 329 |     else await expect(status(page)).toBeEmpty();
+          |                                     ^
+      330 |
+      331 |     if (scenario === 'replace JSON') await expect(receipt).toHaveValue('');
+      332 |     if (scenario === 'old finally while newer verify is pending') {
+        at D:\Projects\Reports\Finance\Loans\QA-P1-mx8qgvzb\site\tests\browser\backup.spec.ts:329:37
+
+    Error Context: ..\async-mxa0kgds\results-red\backup-P1-async-race-—-replace-JSON\error-context.md
+
+  1 failed
+    tests\browser\backup.spec.ts:272:3 › P1 async race — replace JSON ──────────────────────────────
+npm notice
+npm notice New minor version of npm available! 11.11.0 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice
