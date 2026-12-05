@@ -1,0 +1,39 @@
+ M AGENTS.md
+ M AI_DEVELOPMENT_GUIDE.md
+ M CHANGELOG.md
+ M REQUIREMENTS.md
+ M src/app/App.tsx
+ M src/app/DataProvider.tsx
+ M src/app/modules.ts
+ M src/domain/types.ts
+ M src/services/repository.ts
+ M tests/repository.test.ts
+?? DESIGN_REVIEW.md
+?? VISUAL_REVIEW.md
+?? docs/institution-logos.png
+?? docs/phase2/evidence/M02_local_acceptance_20261119.txt
+?? docs/phase2/evidence/M02_local_acceptance_20261119_raw_transcript.txt
+?? docs/phase2/evidence/M03_auth_users_first_diagnostic_20261119_owner_pasted.txt
+?? docs/phase2/evidence/M03_auth_users_second_diagnostic_20261119_owner_pasted.txt
+?? docs/phase2/evidence/M03_initial_blocked_acceptance_20261119_owner_pasted.txt
+?? docs/phase2/evidence/M03_local_acceptance_20261119_raw_transcript.txt
+?? docs/phase2/evidence/M03_local_evidence_20261119.md
+?? docs/phase2/evidence/M03_migration_application_20261119_owner_pasted.txt
+?? docs/phase2/evidence/M04_local_acceptance_20261120_owner_pasted.txt
+?? docs/reports/DEMO_STORAGE_AUDIT_AR.md
+?? docs/reports/OVERNIGHT_WORK_REPORT.md
+?? docs/reports/dashboard-1440.png
+?? docs/reports/guarantees-1440.png
+?? docs/reports/institutions-1440.png
+?? docs/reports/loans-1440.png
+?? docs/reviews/EGM_PHASE2A_FINAL_GATE_REVIEW.md
+?? docs/reviews/EGM_PHASE2A_SECOND_REVIEW.md
+?? docs/reviews/EGM_PHASE2_REVIEW.md
+?? src/domain/facilityDrafts.ts
+?? src/features/facilities/FacilitiesPage.tsx
+?? src/features/facilities/FacilityHistory.tsx
+?? src/features/facilities/facilities.css
+?? tests/browser/facility-entry.spec.ts
+?? tests/browser/facility-ux.spec.ts
+?? tests/browser/storage-loss.spec.ts
+?? tests/facility-entry.test.ts
