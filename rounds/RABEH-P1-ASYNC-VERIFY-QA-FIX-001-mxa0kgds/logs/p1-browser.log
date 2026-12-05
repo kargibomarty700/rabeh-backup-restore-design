@@ -1,0 +1,19 @@
+> bashair-finance@0.1.0 test:e2e
+> playwright test --config qa.config.ts --retries=0 --forbid-only --output ../async-mxa0kgds/results-p1-browser backup.spec.ts -g P1-
+
+[WebServer] (node:2180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:10268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\browser\backup.spec.ts:61:1 › P1-07/08/09/20/21/25/26/27 immutable capture, real disk downloads, independent context (11.5s)
+  ok 2 tests\browser\backup.spec.ts:94:1 › P1-15/16 cold absence and invalid present fail without replacing storage (643ms)
+  ok 3 tests\browser\backup.spec.ts:100:1 › P1-17/18/19 rescue preserves raw and latch after verification and external recreation (12.9s)
+  ok 4 tests\browser\backup.spec.ts:122:3 › P1-22 runtime digest and isolated origin https://qa.invalid (598ms)
+  ok 5 tests\browser\backup.spec.ts:122:3 › P1-22 runtime digest and isolated origin http://localhost:47839 (541ms)
+  ok 6 tests\browser\backup.spec.ts:122:3 › P1-22 runtime digest and isolated origin http://192.0.2.10 (846ms)
+  ok 7 tests\browser\backup.spec.ts:151:1 › P1-23 denied disk download never reports verification (512ms)
+
+  7 passed (30.0s)
